@@ -1,57 +1,55 @@
 # SON IŞIK — Beray 3D Film Projesi
 
 **Bölüm I: Sinyal**  
-Beray 3D üzerinde kodla üretilen ilk sinematik sahne prototipi.
+Altı dakikalık (360 saniye) kod tabanlı bilim kurgu kısa film prototipi.
 
-## İlk sürümde neler var?
+## Bu sürümde neler var?
 
-- Three.js ile gerçek zamanlı 3D şehir sahnesi
-- Prosedürel gökdelenler, gece gökyüzü, ay ve yıldız alanı
-- Dönen ışık huzmesine sahip merkezî sinyal kulesi
-- 30 saniyelik kamera animasyonu
-- Zaman çizelgesi, oynat/duraklat ve başa sarma
-- Türkçe altyazı ve açılış/kapanış başlığı
-- Tarayıcı üzerinden WebM video kaydı
+- Altı ayrı 60 saniyelik sinematik bölüm
+- Three.js ile prosedürel gece şehri, 100'den fazla bina, ışıklı pencereler ve merkezî sinyal kulesi
+- Altı farklı kamera yolu ve sahneye göre değişen sinyal/araç efektleri
+- 360 saniyelik zaman çizelgesi, sahne atlama, oynat/duraklat ve başa sarma
+- Türkçe altyazı ve sahne başlıkları
+- Bilgisayardan kendi seslendirme dosyanı seçme (WAV/MP3/OGG ve tarayıcının desteklediği formatlar)
+- Sesin film zaman çizelgesinde senkronize oynatılması
+- Seçilen ses dosyasıyla birlikte WebM video kaydı (tarayıcı desteğine bağlı)
 - Mobil ekranlara uyumlu film arayüzü
 
-## Nasıl açılır?
-
-Proje ES Modules ve Three.js kullandığı için bir web sunucusu üzerinden açılmalıdır.
+## Yayınlama
 
 1. Depoda Settings → Pages bölümüne gir.
 2. Deploy from a branch seçeneğini seç.
 3. Branch olarak main, klasör olarak / (root) seç ve kaydet.
 4. GitHub Pages bağlantısı hazır olduğunda siteyi aç.
 
-Yerelde çalıştırmak için proje klasöründe basit bir web sunucusu başlatabilirsin. Örneğin Python kuruluysa:
+Proje Three.js ES Module kullandığı için internet bağlantısı gerekir. Yerelde python3 -m http.server 8000 komutuyla çalıştırılabilir.
 
-~~~bash
-python3 -m http.server 8000
-~~~
+## Film ve ses
 
-Ardından http://localhost:8000 adresini aç.
+- Film süresi 06:00 (360 saniye).
+- Her biri 60 saniye olan altı sahne bulunur.
+- film/story.md senaryo taslağını içerir.
+- Seslendirme dosyası tarayıcıda yerel olarak açılır; GitHub deposuna gönderilmez.
+- Video kaydı gerçek zamanlıdır. Altı dakikalık kayıt, altı dakikalık oynatım süresi gerektirir.
+- Kayıt çıktısı son-isik-beray-3d-6-dakika.webm adıyla WebM formatındadır.
+- Ses ve görüntünün birlikte kaydı, tarayıcının MediaRecorder ve medya yakalama desteğine bağlıdır.
+- Bu prototipte profesyonel çoklu ses kanalları, ses miksajı ve MP4 dışa aktarma bulunmaz.
 
 ## Kontroller
 
-- Oynat: Film sekansını başlatır.
-- Duraklat: Animasyonu durdurur.
-- Zaman çizelgesi: İstediğin saniyeye gider.
-- Başa sar: Filmi sıfırlar.
-- Tam ekran: 3D sahneyi tam ekrana taşır.
-- Video kaydet: 30 saniyelik sekansı WebM olarak indirir.
+- Oynat / duraklat: Film oynatımı ve seslendirme birlikte kontrol edilir.
+- Zaman çizelgesi: 00:00 ile 06:00 arasında istenen konuma gider.
+- Sahne düğmeleri: İlgili 60 saniyelik bölümün başına atlar.
+- Ses dosyası seç: Kendi seslendirmeni yerel bilgisayarından ekler.
+- Ses: Ses seviyesini ayarlar.
+- Temizle: Eklenen ses dosyasını kaldırır.
+- 6 dk video al: Görüntüyü, varsa sesle birlikte WebM olarak kaydeder.
 - Space: Oynat / duraklat.
-- R: Başa sar.
-
-## Teknik notlar
-
-- Three.js, jsDelivr CDN üzerinden yüklenir; ilk açılışta internet gerekir.
-- Video kaydı tarayıcının MediaRecorder ve canvas.captureStream API'lerini kullanır.
-- Çıktı WebM formatındadır. Bu prototipte ses/müzik kanalı henüz yoktur.
-- Film adı, olay örgüsü ve diyaloglar ilk taslaktır; sonraki sahneler ve karakterler birlikte geliştirilebilir.
+- R: Baştan sar.
 
 ## Proje yapısı
 
 - index.html — Film stüdyosu arayüzü
-- film.css — Görsel tasarım ve responsive düzen
-- film.js — 3D şehir, kamera, ışık, altyazı, zaman çizelgesi ve video kaydı
-- film/story.md — İlk bölümün senaryo taslağı
+- film.css — Film stüdyosu tasarımı
+- film.js — 3D sahne, animasyon, zaman çizelgesi, ses ve video kaydı
+- film/story.md — Altı dakikalık senaryo taslağı
