@@ -1,37 +1,80 @@
 import * as THREE from 'three';
 
-const DURATION = 30;
+const FILM_DURATION = 360;
+const SCENE_LENGTH = 60;
 const host = document.getElementById('sceneHost');
 const loadingLayer = document.getElementById('loadingLayer');
 const errorLayer = document.getElementById('errorLayer');
 const errorText = document.getElementById('errorText');
 const statusText = document.getElementById('statusText');
 const timeline = document.getElementById('timeline');
+const timelineLabel = document.getElementById('timelineLabel');
 const playBtn = document.getElementById('playBtn');
 const restartBtn = document.getElementById('restartBtn');
 const recordBtn = document.getElementById('recordBtn');
 const timeReadout = document.getElementById('timeReadout');
 const stageTime = document.getElementById('stageTime');
 const introTitle = document.getElementById('introTitle');
+const endTitle = document.getElementById('endTitle');
 const subtitleKicker = document.getElementById('subtitleKicker');
 const subtitleText = document.getElementById('subtitleText');
+const sceneNumber = document.getElementById('sceneNumber');
+const sceneName = document.getElementById('sceneName');
 const toast = document.getElementById('toast');
+const voiceFile = document.getElementById('voiceFile');
+const voiceName = document.getElementById('voiceName');
+const voiceVolume = document.getElementById('voiceVolume');
+const audioStatus = document.getElementById('audioStatus');
+const audioInfo = document.getElementById('audioInfo');
+const removeAudio = document.getElementById('removeAudio');
 
-let scene, camera, renderer, cameraPath, cityGroup, tower, beacon, beam, beaconLight, moon, meteor, starField;
+const SCENES = [
+  { name: 'ŞEHRİN UYANIŞI', title: 'Şehrin Uyanışı', start: 0, camera: [[45,24,62],[33,18,48],[22,13,34],[13,9,22]], target: [[0,6,-4],[0,6,-4],[0,7,-5],[0,8,-5]] },
+  { name: 'KARARTMA', title: 'Karartma', start: 60, camera: [[13,15,22],[7,19,15],[-5,20,19],[-15,17,25]], target: [[0,8,-4],[0,12,-6],[0,12,-6],[0,10,-6]] },
+  { name: 'GÖKYÜZÜNDEKİ SİNYAL', title: 'Gökyüzündeki Sinyal', start: 120, camera: [[10,20,18],[5,29,2],[-8,37,-18],[-20,31,-33]], target: [[0,19,-25],[0,24,-32],[-4,27,-38],[-8,26,-42]] },
+  { name: 'KULE', title: 'Kule', start: 180, camera: [[15,12,24],[10,9,15],[6,8,7],[2,10,1]], target: [[0,8,-5],[0,9,-5],[0,11,-5],[0,13,-5]] },
+  { name: 'MİSAFİR', title: 'Misafir', start: 240, camera: [[8,19,5],[1,18,4],[-7,16,-1],[-2,21,-12]], target: [[0,17,-12],[0,17,-15],[0,18,-16],[0,19,-17]] },
+  { name: 'BİR ÇAĞRI', title: 'Bir Çağrı', start: 300, camera: [[-4,20,-12],[-15,27,-25],[-27,33,-39],[-35,27,-48]], target: [[-10,23,-40],[-12,25,-46],[-15,24,-52],[-17,22,-56]] }
+];
+
+const CAPTIONS = [
+  [0,'YIL 2149','Dünya artık uyumuyor.'],
+  [18,'ŞEHRİN MERKEZİ','Milyonlarca pencere, milyonlarca hayat.'],
+  [42,'23:59','Ve sonra zaman durmuş gibi oldu.'],
+  [60,'SAHNE 02 — KARARTMA','Şehrin ışıkları birer birer söndü.'],
+  [82,'SESSİZLİK','Geriye yalnızca rüzgârın sesi kaldı.'],
+  [105,'TEK BİR IŞIK','Merkezdeki kule hâlâ yanıyordu.'],
+  [120,'SAHNE 03 — SİNYAL','Gökyüzünde bir iz belirdi.'],
+  [145,'BİLİNMEYEN KAYNAK','Sinyal, Dünya dışından geliyordu.'],
+  [170,'YANIT','Kule ilk kez karşılık verdi.'],
+  [180,'SAHNE 04 — KULE','Eski sistem yeniden çalışmaya başladı.'],
+  [205,'SİNYAL GÜÇLENİYOR','Her titreşim, şehre yeni bir umut yayıyordu.'],
+  [230,'BAĞLANTI KURULDU','Bir mesaj gönderildi.'],
+  [240,'SAHNE 05 — MİSAFİR','Bulutların arasında bir gölge hareket etti.'],
+  [260,'YAKLAŞMA','Gökyüzündeki ışık, kuleye doğru indi.'],
+  [282,'İLK TEMAS','Bilinmeyen araç sessizce bekledi.'],
+  [300,'SAHNE 06 — BİR ÇAĞRI','Kuleden ikinci bir sinyal yükseldi.'],
+  [325,'SİNYAL ALINDI','Uzaklardan bir ışık daha yanıt verdi.'],
+  [347,'SON IŞIK','Bu, yalnızca başlangıçtı.']
+];
+
+let scene, camera, renderer, cityGroup, towerGroup, towerBeacon, beam, beamMaterial;
+let shipGroup, signalRing, distantSignal, starField, moon;
+let cameraPaths = [];
+let targetPaths = [];
+let windowLights = [];
+let neonLights = [];
 let playing = false;
 let currentTime = 0;
 let lastFrame = 0;
 let recorder = null;
+let recordingStream = null;
 let recordedChunks = [];
-let toastTimeout = null;
-
-const subtitles = [
-  { start: 0, end: 5.5, kicker: 'YIL 2149', text: 'Dünya artık uyumuyor.' },
-  { start: 5.5, end: 11.5, kicker: '00:08 — ŞEHRİN SESSİZLİĞİ', text: 'Bir gece, bütün ışıklar aynı anda söndü.' },
-  { start: 11.5, end: 18, kicker: '00:14 — GÖKYÜZÜ', text: 'Karanlığın içinden tek bir sinyal yükseldi.' },
-  { start: 18, end: 24.5, kicker: '00:20 — SON IŞIK', text: 'Kimse onun nereden geldiğini bilmiyordu.' },
-  { start: 24.5, end: 30.1, kicker: 'BÖLÜM I — SİNYAL', text: 'Ama biri, o çağrıyı çoktan duymuştu.' }
-];
+let voiceObjectUrl = null;
+let toastTimer = null;
+let currentSceneIndex = -1;
+const narration = new Audio();
+narration.preload = 'auto';
 
 function seeded(seed) {
   let value = seed >>> 0;
@@ -41,326 +84,505 @@ function seeded(seed) {
   };
 }
 
-function mat(color, roughness = 0.7, metalness = 0.15, extra = {}) {
+function material(color, roughness = 0.72, metalness = 0.18, extra = {}) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
 }
 
-function addMesh(parent, geometry, material, position, scale) {
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(position[0], position[1], position[2]);
-  if (scale) mesh.scale.set(scale[0], scale[1], scale[2]);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  parent.add(mesh);
-  return mesh;
+function mesh(parent, geometry, mat, position, scale) {
+  const object = new THREE.Mesh(geometry, mat);
+  object.position.set(position[0], position[1], position[2]);
+  if (scale) object.scale.set(scale[0], scale[1], scale[2]);
+  object.castShadow = true;
+  object.receiveShadow = true;
+  parent.add(object);
+  return object;
 }
 
 function makeCity() {
   const group = new THREE.Group();
   const random = seeded(2149);
-  const buildingMaterials = [mat('#121b31', 0.82, 0.24), mat('#172039', 0.78, 0.28), mat('#1b203a', 0.75, 0.24), mat('#20213c', 0.8, 0.18)];
-  const windowMaterials = [
-    new THREE.MeshBasicMaterial({ color: '#6c86db' }),
-    new THREE.MeshBasicMaterial({ color: '#9a82ef' }),
-    new THREE.MeshBasicMaterial({ color: '#4aacc7' })
+  const buildingMats = [
+    material('#121b31',0.82,0.24), material('#172039',0.78,0.28),
+    material('#1b203a',0.75,0.24), material('#20213c',0.8,0.18)
   ];
 
-  for (let i = 0; i < 82; i += 1) {
-    const angle = (i / 82) * Math.PI * 2 + (random() - 0.5) * 0.12;
-    const radius = 15 + random() * 24;
-    const height = 3 + random() * 14;
-    const width = 1.1 + random() * 2.1;
-    const depth = 1.2 + random() * 2.2;
+  for (let i = 0; i < 104; i += 1) {
+    const angle = (i / 104) * Math.PI * 2 + (random() - 0.5) * 0.1;
+    const radius = 17 + random() * 35;
+    const height = 4 + random() * 19;
+    const width = 1.1 + random() * 2.3;
+    const depth = 1.3 + random() * 2.5;
     const building = new THREE.Group();
-    addMesh(building, new THREE.BoxGeometry(width, height, depth), buildingMaterials[i % buildingMaterials.length], [0, height / 2, 0]);
-    building.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
-    building.lookAt(0, height / 2, 0);
-    const rows = Math.floor(height / 1.45);
+    mesh(building,new THREE.BoxGeometry(width,height,depth),buildingMats[i % buildingMats.length],[0,height / 2,0]);
+    building.position.set(Math.cos(angle) * radius,0,Math.sin(angle) * radius);
+    building.lookAt(0,height / 2,0);
+
+    const rows = Math.floor(height / 1.5);
     for (let row = 0; row < rows; row += 1) {
       for (let col = 0; col < 2; col += 1) {
-        if (random() > 0.52) continue;
-        const windowMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.2 + random() * 0.18, 0.3 + random() * 0.15), windowMaterials[Math.floor(random() * windowMaterials.length)]);
-        windowMesh.position.set((col - 0.5) * width * 0.42, 0.65 + row * 1.35, depth / 2 + 0.012);
-        building.add(windowMesh);
+        if (random() > 0.63) continue;
+        const glow = new THREE.MeshBasicMaterial({
+          color: random() > 0.7 ? '#80bdf5' : '#d7bd83',
+          transparent: true,
+          opacity: 0.75
+        });
+        const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.2 + random() * 0.18,0.28 + random() * 0.18),glow);
+        pane.position.set((col - 0.5) * width * 0.42,0.72 + row * 1.4,depth / 2 + 0.014);
+        building.add(pane);
+        windowLights.push(glow);
       }
     }
     group.add(building);
   }
 
-  const ground = addMesh(group, new THREE.PlaneGeometry(180, 180), mat('#090f1e', 0.94, 0.08), [0, -0.08, 0]);
+  const ground = mesh(group,new THREE.PlaneGeometry(240,240),material('#080e1c',0.95,0.08),[0,-0.09,0]);
   ground.rotation.x = -Math.PI / 2;
-  const road = addMesh(group, new THREE.PlaneGeometry(7, 110), mat('#11182a', 0.88, 0.2), [0, 0.005, 18]);
+  const road = mesh(group,new THREE.PlaneGeometry(8,130),material('#11182b',0.88,0.2),[0,0.006,16]);
   road.rotation.x = -Math.PI / 2;
-  for (let i = 0; i < 26; i += 1) {
-    const lane = addMesh(group, new THREE.PlaneGeometry(0.045, 1.5), new THREE.MeshBasicMaterial({ color: '#6676a8', transparent: true, opacity: 0.4 }), [0, 0.018, -32 + i * 4]);
-    lane.rotation.x = -Math.PI / 2;
+  for (let i = 0; i < 32; i += 1) {
+    const stripe = mesh(group,new THREE.PlaneGeometry(0.05,1.8),new THREE.MeshBasicMaterial({color:'#6176a9',transparent:true,opacity:0.34}),[0,0.018,-44 + i * 4]);
+    stripe.rotation.x = -Math.PI / 2;
   }
   return group;
 }
 
 function makeTower() {
   const group = new THREE.Group();
-  const darkMetal = mat('#263653', 0.42, 0.72);
-  const edgeMetal = mat('#617da8', 0.36, 0.78);
-  const glowMaterial = new THREE.MeshStandardMaterial({ color: '#b6e9ff', emissive: '#63bfff', emissiveIntensity: 2.8, metalness: 0.25, roughness: 0.2 });
-  addMesh(group, new THREE.CylinderGeometry(1.15, 2.2, 14, 10), darkMetal, [0, 7, 0]);
-  addMesh(group, new THREE.CylinderGeometry(1.55, 1.55, 0.35, 12), edgeMetal, [0, 13.9, 0]);
-  addMesh(group, new THREE.CylinderGeometry(1.1, 1.3, 1.1, 12), darkMetal, [0, 14.55, 0]);
-  const top = addMesh(group, new THREE.SphereGeometry(0.62, 24, 18), glowMaterial, [0, 15.25, 0]);
-  top.scale.set(1, 0.65, 1);
+  const dark = material('#263653',0.42,0.72);
+  const edge = material('#617da8',0.36,0.78);
+  const glow = new THREE.MeshStandardMaterial({color:'#b6e9ff',emissive:'#63bfff',emissiveIntensity:2.8,metalness:0.25,roughness:0.2});
+  mesh(group,new THREE.CylinderGeometry(1.15,2.2,14,12),dark,[0,7,0]);
+  mesh(group,new THREE.CylinderGeometry(1.55,1.55,0.35,16),edge,[0,13.9,0]);
+  mesh(group,new THREE.CylinderGeometry(1.1,1.3,1.1,16),dark,[0,14.55,0]);
+  towerBeacon = mesh(group,new THREE.SphereGeometry(0.65,24,18),glow,[0,15.25,0],[1,0.7,1]);
 
-  for (let i = 0; i < 3; i += 1) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3 + i * 0.42, 0.035, 8, 72), new THREE.MeshBasicMaterial({ color: i === 0 ? '#91eaff' : '#647ce0', transparent: true, opacity: 0.72 - i * 0.13 }));
+  for (let i = 0; i < 4; i += 1) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3 + i * 0.42,0.035,8,80),new THREE.MeshBasicMaterial({color:i === 0 ? '#91eaff' : '#647ce0',transparent:true,opacity:0.68 - i * 0.1}));
     ring.rotation.x = Math.PI / 2;
-    ring.position.y = 14.1 + i * 0.18;
+    ring.position.y = 14.05 + i * 0.18;
     group.add(ring);
   }
 
-  beam = addMesh(group, new THREE.ConeGeometry(5.6, 17, 40, 1, true), new THREE.MeshBasicMaterial({ color: '#8cbdff', transparent: true, opacity: 0.075, side: THREE.DoubleSide, depthWrite: false }), [0, 23.2, 0]);
-  // ConeGeometry already points upward along the tower's vertical axis.
-  tower = group;
-  beacon = top;
+  beamMaterial = new THREE.MeshBasicMaterial({color:'#8cbdff',transparent:true,opacity:0.06,side:THREE.DoubleSide,depthWrite:false});
+  beam = mesh(group,new THREE.ConeGeometry(5.8,19,40,1,true),beamMaterial,[0,23.3,0]);
+  beam.visible = false;
+  towerGroup = group;
   return group;
 }
 
 function makeStars() {
   const random = seeded(4921);
-  const points = [];
-  for (let i = 0; i < 1400; i += 1) {
-    const radius = 65 + random() * 65;
+  const positions = [];
+  for (let i = 0; i < 1800; i += 1) {
+    const radius = 75 + random() * 100;
     const angle = random() * Math.PI * 2;
-    points.push(Math.cos(angle) * radius, 14 + random() * 65, Math.sin(angle) * radius - 18);
+    positions.push(Math.cos(angle) * radius,18 + random() * 80,Math.sin(angle) * radius - 24);
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
-  starField = new THREE.Points(geometry, new THREE.PointsMaterial({ color: '#c9d8ff', size: 0.16, transparent: true, opacity: 0.82, sizeAttenuation: true }));
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  starField = new THREE.Points(geometry,new THREE.PointsMaterial({color:'#d2dcff',size:0.15,transparent:true,opacity:0.82,sizeAttenuation:true}));
   return starField;
 }
 
-function makeMeteor() {
+function makeShip() {
   const group = new THREE.Group();
-  group.add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), new THREE.MeshBasicMaterial({ color: '#f4e5c7' })));
-  const geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(2.3, 1.1, 0.1), new THREE.Vector3(4.8, 2.2, 0.2)]);
-  group.add(new THREE.Line(geometry, new THREE.LineBasicMaterial({ color: '#a4c8ff', transparent: true, opacity: 0.82 })));
+  const hull = material('#aebbd3',0.34,0.82);
+  const dark = material('#263650',0.34,0.72);
+  const glass = new THREE.MeshStandardMaterial({color:'#8beaff',emissive:'#35c8ff',emissiveIntensity:2.2,metalness:0.3,roughness:0.18});
+  mesh(group,new THREE.SphereGeometry(2.5,32,20),hull,[0,0,0],[1.8,0.34,1]);
+  mesh(group,new THREE.CylinderGeometry(0.85,1.2,0.55,32),dark,[0,0.5,0]);
+  mesh(group,new THREE.SphereGeometry(1.05,24,18),glass,[0,0.72,0],[1,0.55,1]);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(3.1,0.09,10,64),new THREE.MeshBasicMaterial({color:'#8ceaff',transparent:true,opacity:0.85}));
+  rim.rotation.x = Math.PI / 2;
+  group.add(rim);
+  for (let i = 0; i < 8; i += 1) {
+    const angle = (i / 8) * Math.PI * 2;
+    mesh(group,new THREE.SphereGeometry(0.12,12,10),new THREE.MeshBasicMaterial({color:'#8feaff'}),[Math.cos(angle) * 2.35,-0.1,Math.sin(angle) * 1.2]);
+  }
   group.visible = false;
-  meteor = group;
+  shipGroup = group;
   return group;
+}
+
+function makeSignalRing() {
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(new THREE.TorusGeometry(6.5,0.16,12,100),new THREE.MeshBasicMaterial({color:'#9e8cff',transparent:true,opacity:0.8})));
+  group.add(new THREE.Mesh(new THREE.TorusGeometry(4.9,0.045,10,100),new THREE.MeshBasicMaterial({color:'#72dfff',transparent:true,opacity:0.85})));
+  group.add(new THREE.Mesh(new THREE.SphereGeometry(1.05,24,18),new THREE.MeshStandardMaterial({color:'#d9eaff',emissive:'#647bff',emissiveIntensity:2.6,roughness:0.18})));
+  group.position.set(-18,24,-58);
+  group.rotation.y = -0.24;
+  group.visible = false;
+  signalRing = group;
+  return group;
+}
+
+function makeDistantSignal() {
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(new THREE.SphereGeometry(0.7,18,14),new THREE.MeshBasicMaterial({color:'#d8f8ff'})));
+  group.add(new THREE.Mesh(new THREE.SphereGeometry(1.8,20,16),new THREE.MeshBasicMaterial({color:'#78bfff',transparent:true,opacity:0.16,side:THREE.BackSide})));
+  group.position.set(-42,36,-92);
+  group.visible = false;
+  distantSignal = group;
+  return group;
+}
+
+function buildCameraPaths() {
+  cameraPaths = SCENES.map((entry) => new THREE.CatmullRomCurve3(entry.camera.map((point) => new THREE.Vector3(...point))));
+  targetPaths = SCENES.map((entry) => new THREE.CatmullRomCurve3(entry.target.map((point) => new THREE.Vector3(...point))));
 }
 
 function initScene() {
   scene = new THREE.Scene();
   scene.background = new THREE.Color('#080d1b');
-  scene.fog = new THREE.FogExp2('#080d1b', 0.009);
-  camera = new THREE.PerspectiveCamera(44, 1, 0.1, 260);
-  camera.position.set(27, 17, 39);
+  scene.fog = new THREE.FogExp2('#080d1b',0.0065);
+  camera = new THREE.PerspectiveCamera(43,1,0.1,360);
+  camera.position.set(45,24,62);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  renderer = new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.6));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.domElement.setAttribute('aria-label', 'Son Işık filminin 3 boyutlu sahnesi');
+  renderer.domElement.setAttribute('aria-label','Son Işık 3D film görüntüsü');
   host.appendChild(renderer.domElement);
 
-  scene.add(new THREE.HemisphereLight('#9fbaff', '#14182b', 1.65));
-  const moonLight = new THREE.DirectionalLight('#9bbcff', 2.2);
-  moonLight.position.set(-18, 32, -20);
+  scene.add(new THREE.HemisphereLight('#9fbaff','#14182b',1.6));
+  const moonLight = new THREE.DirectionalLight('#9bbcff',2.1);
+  moonLight.position.set(-18,32,-20);
   moonLight.castShadow = true;
-  moonLight.shadow.mapSize.set(1024, 1024);
-  moonLight.shadow.camera.left = -35;
-  moonLight.shadow.camera.right = 35;
-  moonLight.shadow.camera.top = 35;
-  moonLight.shadow.camera.bottom = -35;
+  moonLight.shadow.mapSize.set(1024,1024);
+  moonLight.shadow.camera.left = -38;
+  moonLight.shadow.camera.right = 38;
+  moonLight.shadow.camera.top = 38;
+  moonLight.shadow.camera.bottom = -38;
   scene.add(moonLight);
 
-  beaconLight = new THREE.PointLight('#5eb9ff', 72, 45, 1.8);
-  beaconLight.position.set(0, 15, -2);
-  scene.add(beaconLight);
-  const fill = new THREE.PointLight('#7b6eff', 18, 45, 2);
-  fill.position.set(15, 8, 8);
-  scene.add(fill);
+  const towerLight = new THREE.PointLight('#5eb9ff',58,54,1.8);
+  towerLight.position.set(0,15,-5);
+  neonLights.push(towerLight);
+  scene.add(towerLight);
 
   cityGroup = makeCity();
   scene.add(cityGroup);
-  const towerGroup = makeTower();
-  towerGroup.position.set(0, 0, -2);
-  scene.add(towerGroup);
+  const tower = makeTower();
+  tower.position.set(0,0,-5);
+  scene.add(tower);
 
-  moon = addMesh(scene, new THREE.SphereGeometry(5.1, 40, 32), mat('#b9c6e2', 0.92, 0.02, { emissive: '#242f4c', emissiveIntensity: 0.3 }), [-24, 34, -62]);
-  const moonHalo = new THREE.Mesh(new THREE.SphereGeometry(5.7, 32, 24), new THREE.MeshBasicMaterial({ color: '#718ce5', transparent: true, opacity: 0.08, side: THREE.BackSide }));
-  moonHalo.position.copy(moon.position);
-  scene.add(moonHalo);
+  moon = mesh(scene,new THREE.SphereGeometry(5.1,40,32),material('#b9c6e2',0.92,0.02,{emissive:'#242f4c',emissiveIntensity:0.3}),[-24,34,-62]);
   scene.add(makeStars());
-  scene.add(makeMeteor());
+  scene.add(makeShip());
+  scene.add(makeSignalRing());
+  scene.add(makeDistantSignal());
+  buildCameraPaths();
 
-  cameraPath = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(29, 18, 42),
-    new THREE.Vector3(21, 13, 31),
-    new THREE.Vector3(13, 9, 22),
-    new THREE.Vector3(8, 7, 14),
-    new THREE.Vector3(5, 6, 10)
-  ]);
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize',resize);
   loadingLayer.classList.add('hidden');
-  statusText.textContent = 'Sahne hazır';
+  statusText.textContent = '6 sahne hazır';
   updateFilm(0);
   animate(0);
 }
 
 function resize() {
   if (!renderer || !camera) return;
-  const width = Math.max(host.clientWidth, 1);
-  const height = Math.max(host.clientHeight, 1);
+  const width = Math.max(host.clientWidth,1);
+  const height = Math.max(host.clientHeight,1);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
-  renderer.setSize(width, height, false);
+  renderer.setSize(width,height,false);
 }
 
-function formatTime(value) {
-  const safe = Math.max(0, Math.floor(value));
-  return String(Math.floor(safe / 60)).padStart(2, '0') + ':' + String(safe % 60).padStart(2, '0');
+function formatTime(seconds) {
+  const safe = Math.max(0,Math.floor(seconds));
+  return String(Math.floor(safe / 60)).padStart(2,'0') + ':' + String(safe % 60).padStart(2,'0');
 }
 
-function updateSubtitle(time) {
-  const entry = subtitles.find((item) => time >= item.start && time < item.end) || subtitles[subtitles.length - 1];
-  subtitleKicker.textContent = entry.kicker;
-  subtitleText.textContent = entry.text;
-  introTitle.classList.toggle('is-hidden', time > 4.4 && time < 27);
+function sceneIndexAt(time) {
+  return Math.min(SCENES.length - 1,Math.floor(Math.min(time,FILM_DURATION - 0.001) / SCENE_LENGTH));
+}
+
+function updateSceneSelection(index) {
+  if (index === currentSceneIndex) return;
+  currentSceneIndex = index;
+  const entry = SCENES[index];
+  sceneNumber.textContent = 'SAHNE ' + String(index + 1).padStart(2,'0');
+  sceneName.textContent = entry.name;
+  timelineLabel.textContent = 'SAHNE ' + String(index + 1).padStart(2,'0') + ' — ' + entry.name;
+  document.querySelectorAll('.chapter,.scene-item').forEach((button) => {
+    button.classList.toggle('active',Number(button.dataset.start) === entry.start);
+  });
+}
+
+function updateCaptions(time) {
+  let active = CAPTIONS[0];
+  for (const cue of CAPTIONS) {
+    if (time >= cue[0]) active = cue;
+    else break;
+  }
+  subtitleKicker.textContent = active[1];
+  subtitleText.textContent = active[2];
+  introTitle.classList.toggle('is-hidden',time > 8);
+  endTitle.classList.toggle('is-hidden',time < 352);
 }
 
 function updateFilm(time) {
-  currentTime = THREE.MathUtils.clamp(time, 0, DURATION);
-  const progress = currentTime / DURATION;
-  const point = cameraPath.getPointAt(progress);
-  const target = new THREE.Vector3(0, 5.1 + Math.sin(progress * Math.PI) * 0.5, -2);
-  camera.position.copy(point);
-  camera.lookAt(target);
+  currentTime = THREE.MathUtils.clamp(time,0,FILM_DURATION);
+  const index = sceneIndexAt(currentTime);
+  const local = THREE.MathUtils.clamp((currentTime - SCENES[index].start) / SCENE_LENGTH,0,1);
+  const eased = local * local * (3 - 2 * local);
+  const cameraPoint = cameraPaths[index].getPointAt(eased);
+  const targetPoint = targetPaths[index].getPointAt(eased);
+  camera.position.copy(cameraPoint);
+  camera.lookAt(targetPoint);
 
-  if (tower) tower.rotation.y = Math.sin(currentTime * 0.18) * 0.08;
-  if (beacon) {
-    const pulse = 0.8 + (Math.sin(currentTime * 3.2) + 1) * 0.16;
-    beacon.scale.set(1, 0.65 * pulse, 1);
-  }
+  const blackout = THREE.MathUtils.clamp((currentTime - 68) / 18,0,1);
+  const finalCityReturn = currentTime >= 300 ? THREE.MathUtils.clamp((currentTime - 326) / 18,0,0.5) : 0;
+  const windowOpacity = currentTime < 68 ? 0.76 : currentTime < 92 ? 0.76 * (1 - blackout) : 0.04 + finalCityReturn * 0.8;
+  for (const light of windowLights) light.opacity = windowOpacity;
+
+  if (towerGroup) towerGroup.rotation.y = Math.sin(currentTime * 0.12) * 0.04;
+  const beaconPulse = 0.8 + (Math.sin(currentTime * 2.5) + 1) * 0.13;
+  if (towerBeacon) towerBeacon.scale.set(1,0.7 * beaconPulse,1);
   if (beam) {
-    beam.material.opacity = 0.045 + (Math.sin(currentTime * 1.8) + 1) * 0.025;
-    beam.rotation.y = currentTime * 0.16;
+    beam.visible = currentTime >= 132;
+    beamMaterial.opacity = 0.035 + (Math.sin(currentTime * 1.7) + 1) * 0.022;
+    beam.rotation.y = currentTime * 0.12;
   }
-  if (beaconLight) beaconLight.intensity = 54 + (Math.sin(currentTime * 2.1) + 1) * 19;
-  if (starField) starField.rotation.y = currentTime * 0.0017;
-  if (meteor) {
-    const active = currentTime >= 12.5 && currentTime <= 19.5;
-    meteor.visible = active;
+  if (neonLights[0]) {
+    const intensity = currentTime < 68 ? 55 : currentTime < 92 ? 55 - blackout * 32 : 24 + (Math.sin(currentTime * 2.1) + 1) * 11;
+    neonLights[0].intensity = intensity;
+  }
+
+  if (shipGroup) {
+    const active = currentTime >= 240;
+    shipGroup.visible = active;
     if (active) {
-      const meteorProgress = (currentTime - 12.5) / 7;
-      meteor.position.set(13 - meteorProgress * 27, 26 - meteorProgress * 15, -17 - meteorProgress * 8);
-      meteor.rotation.z = -0.45;
+      const p = THREE.MathUtils.clamp((currentTime - 240) / 60,0,1);
+      shipGroup.position.set(7 - p * 7,24 - Math.sin(p * Math.PI) * 5,-21 - p * 5);
+      shipGroup.rotation.y = p * Math.PI * 0.42;
+      shipGroup.rotation.z = Math.sin(currentTime * 0.45) * 0.025;
     }
   }
+  if (signalRing) {
+    const active = currentTime >= 120;
+    signalRing.visible = active;
+    if (active) {
+      const p = THREE.MathUtils.clamp((currentTime - 120) / 240,0,1);
+      signalRing.scale.setScalar(0.38 + p * 0.55 + Math.sin(currentTime * 1.2) * 0.025);
+      signalRing.rotation.y = -0.24 + currentTime * 0.07;
+      signalRing.rotation.z = Math.sin(currentTime * 0.2) * 0.08;
+    }
+  }
+  if (distantSignal) {
+    distantSignal.visible = currentTime >= 325;
+    const pulse = 0.88 + (Math.sin(currentTime * 2.2) + 1) * 0.12;
+    distantSignal.scale.setScalar(pulse);
+  }
+  if (starField) starField.rotation.y = currentTime * 0.0008;
 
-  updateSubtitle(currentTime);
-  const percent = (currentTime / DURATION) * 100;
+  updateSceneSelection(index);
+  updateCaptions(currentTime);
+  const percent = (currentTime / FILM_DURATION) * 100;
   timeline.value = String(currentTime);
   timeline.style.background = 'linear-gradient(90deg,#9a7eff 0%,#579cf1 ' + percent + '%,#2a3550 ' + percent + '%)';
-  timeReadout.innerHTML = formatTime(currentTime) + ' <i>/</i> 00:30';
-  stageTime.textContent = formatTime(currentTime) + ' / 00:30';
+  timeReadout.innerHTML = formatTime(currentTime) + ' <i>/</i> 06:00';
+  stageTime.textContent = formatTime(currentTime) + ' / 06:00';
+}
+
+function syncNarrationToTimeline(force = false) {
+  if (!narration.src || !Number.isFinite(narration.duration)) return;
+  const wanted = Math.min(currentTime,narration.duration);
+  if (force || Math.abs(narration.currentTime - wanted) > 0.8) {
+    try { narration.currentTime = wanted; } catch (error) { console.warn('Ses konumu güncellenemedi:',error); }
+  }
 }
 
 function setPlaying(value) {
   playing = value;
   playBtn.textContent = playing ? 'Ⅱ' : '▶';
-  playBtn.setAttribute('aria-label', playing ? 'Duraklat' : 'Oynat');
-  statusText.textContent = playing ? 'Film oynatılıyor' : 'Sahne hazır';
+  playBtn.setAttribute('aria-label',playing ? 'Duraklat' : 'Oynat');
+  statusText.textContent = playing ? 'Film oynatılıyor' : 'Ön izleme hazır';
+  if (playing && narration.src) {
+    syncNarrationToTimeline(true);
+    narration.play().catch(() => showToast('Tarayıcı ses oynatımını engelledi; tekrar oynat düğmesine bas.'));
+  } else {
+    narration.pause();
+  }
 }
 
 function animate(timestamp) {
   requestAnimationFrame(animate);
-  const delta = lastFrame ? Math.min((timestamp - lastFrame) / 1000, 0.05) : 0;
+  const delta = lastFrame ? Math.min((timestamp - lastFrame) / 1000,0.05) : 0;
   lastFrame = timestamp;
   if (playing) {
     currentTime += delta;
-    if (currentTime >= DURATION) {
-      currentTime = DURATION;
+    if (currentTime >= FILM_DURATION) {
+      currentTime = FILM_DURATION;
+      updateFilm(currentTime);
       setPlaying(false);
       if (recordBtn.classList.contains('recording')) stopRecording();
+    } else {
+      updateFilm(currentTime);
+      if (narration.src && narration.readyState >= 2 && Number.isFinite(narration.duration)) {
+        if (currentTime <= narration.duration && Math.abs(narration.currentTime - currentTime) > 1.2) syncNarrationToTimeline();
+        if (currentTime > narration.duration && !narration.paused) narration.pause();
+      }
     }
-    updateFilm(currentTime);
   }
-  if (renderer && scene && camera) renderer.render(scene, camera);
+  if (renderer && scene && camera) renderer.render(scene,camera);
 }
 
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add('show');
-  window.clearTimeout(toastTimeout);
-  toastTimeout = window.setTimeout(() => toast.classList.remove('show'), 2600);
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove('show'),3000);
+}
+
+function buildRecordingStream(canvasStream) {
+  const tracks = [...canvasStream.getVideoTracks()];
+  if (narration.src) {
+    const capture = narration.captureStream || narration.mozCaptureStream;
+    if (typeof capture !== 'function') {
+      throw new Error('Bu tarayıcı seçilen ses dosyasını video kaydına ekleyemiyor. Güncel Firefox veya Chromium deneyebilirsin.');
+    }
+    const audioStream = capture.call(narration);
+    tracks.push(...audioStream.getAudioTracks());
+  }
+  return new MediaStream(tracks);
 }
 
 function startRecording() {
   if (!renderer || !renderer.domElement.captureStream || !window.MediaRecorder) {
-    showToast('Bu tarayıcıda video kaydı desteklenmiyor.');
+    showToast('Bu tarayıcıda WebM video kaydı desteklenmiyor.');
     return;
   }
-  const supported = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((type) => MediaRecorder.isTypeSupported(type));
-  if (!supported) {
-    showToast('WebM video kaydı bu tarayıcıda desteklenmiyor.');
+  const mimeType = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find((type) => MediaRecorder.isTypeSupported(type));
+  if (!mimeType) {
+    showToast('Tarayıcı uygun bir WebM kayıt formatı sunmuyor.');
     return;
   }
-  recordedChunks = [];
-  const stream = renderer.domElement.captureStream(30);
-  recorder = new MediaRecorder(stream, { mimeType: supported, videoBitsPerSecond: 8000000 });
-  recorder.addEventListener('dataavailable', (event) => {
+
+  try {
+    recordedChunks = [];
+    const canvasStream = renderer.domElement.captureStream(30);
+    recordingStream = buildRecordingStream(canvasStream);
+    recorder = new MediaRecorder(recordingStream,{mimeType,videoBitsPerSecond:9000000,audioBitsPerSecond:160000});
+  } catch (error) {
+    showToast(error.message || 'Kayıt başlatılamadı.');
+    return;
+  }
+
+  recorder.addEventListener('dataavailable',(event) => {
     if (event.data && event.data.size > 0) recordedChunks.push(event.data);
   });
-  recorder.addEventListener('stop', () => {
-    const blob = new Blob(recordedChunks, { type: supported });
+  recorder.addEventListener('stop',() => {
+    const blob = new Blob(recordedChunks,{type:mimeType});
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'son-isik-beray-3d.webm';
+    link.download = 'son-isik-beray-3d-6-dakika.webm';
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
-    stream.getTracks().forEach((track) => track.stop());
+    window.setTimeout(() => URL.revokeObjectURL(url),60000);
+    if (recordingStream) recordingStream.getTracks().forEach((track) => track.stop());
+    recordingStream = null;
     recordBtn.classList.remove('recording');
-    recordBtn.innerHTML = '<span class="record-dot"></span> VİDEO KAYDET';
     recordBtn.disabled = false;
-    showToast('Video kaydedildi: son-isik-beray-3d.webm');
+    recordBtn.innerHTML = '<span class="record-dot"></span> 6 DK VİDEO AL';
+    showToast('Video kaydı tamamlandı. İndirme başlatıldı.');
   });
-  recorder.start(250);
-  recordBtn.classList.add('recording');
-  recordBtn.textContent = '● KAYITTA...';
-  recordBtn.disabled = true;
-  currentTime = 0;
+  recorder.addEventListener('error',(event) => {
+    console.error('MediaRecorder error:',event.error);
+    showToast('Video kaydı sırasında tarayıcı hatası oluştu.');
+    if (recordingStream) recordingStream.getTracks().forEach((track) => track.stop());
+    recordingStream = null;
+    recordBtn.classList.remove('recording');
+    recordBtn.disabled = false;
+    recordBtn.innerHTML = '<span class="record-dot"></span> 6 DK VİDEO AL';
+  });
+
   updateFilm(0);
+  syncNarrationToTimeline(true);
+  recorder.start(1000);
+  recordBtn.classList.add('recording');
+  recordBtn.textContent = '■ KAYDI DURDUR';
+  recordBtn.disabled = false;
   setPlaying(true);
-  showToast('30 saniyelik video kaydı başladı.');
+  showToast(narration.src ? '6 dakikalık görüntü ve ses kaydı başladı.' : '6 dakikalık sessiz görüntü kaydı başladı.');
 }
 
 function stopRecording() {
-  if (recorder && recorder.state !== 'inactive') recorder.stop();
+  if (recorder && recorder.state !== 'inactive') {
+    setPlaying(false);
+    recorder.stop();
+  }
 }
 
-playBtn.addEventListener('click', () => {
-  if (currentTime >= DURATION) updateFilm(0);
+function handleAudioFile(file) {
+  if (!file) return;
+  if (voiceObjectUrl) URL.revokeObjectURL(voiceObjectUrl);
+  narration.pause();
+  voiceObjectUrl = URL.createObjectURL(file);
+  narration.src = voiceObjectUrl;
+  narration.volume = Number(voiceVolume.value);
+  narration.load();
+  voiceName.textContent = file.name;
+  audioStatus.textContent = 'SES DOSYASI YÜKLENDİ';
+  audioInfo.textContent = 'Dosya eklendi';
+  removeAudio.disabled = false;
+  narration.addEventListener('loadedmetadata',() => {
+    const length = Number.isFinite(narration.duration) ? formatTime(narration.duration) : 'süre bilinmiyor';
+    showToast('Ses eklendi · ' + length + '. Film süresi 06:00.');
+  },{once:true});
+}
+
+function clearAudio() {
+  narration.pause();
+  narration.removeAttribute('src');
+  narration.load();
+  if (voiceObjectUrl) URL.revokeObjectURL(voiceObjectUrl);
+  voiceObjectUrl = null;
+  voiceFile.value = '';
+  voiceName.textContent = 'WAV, MP3, OGG veya tarayıcının desteklediği ses';
+  audioStatus.textContent = 'SES DOSYASI EKLENMEDİ';
+  audioInfo.textContent = 'Senin seslendirmen';
+  removeAudio.disabled = true;
+}
+
+playBtn.addEventListener('click',() => {
+  if (currentTime >= FILM_DURATION) updateFilm(0);
   setPlaying(!playing);
 });
-restartBtn.addEventListener('click', () => {
+restartBtn.addEventListener('click',() => {
   setPlaying(false);
   updateFilm(0);
+  syncNarrationToTimeline(true);
 });
-timeline.addEventListener('input', () => {
+timeline.addEventListener('input',() => {
   setPlaying(false);
   updateFilm(Number(timeline.value));
+  syncNarrationToTimeline(true);
 });
-recordBtn.addEventListener('click', () => {
+document.querySelectorAll('.chapter,.scene-item').forEach((button) => {
+  button.addEventListener('click',() => {
+    setPlaying(false);
+    updateFilm(Number(button.dataset.start));
+    syncNarrationToTimeline(true);
+  });
+});
+recordBtn.addEventListener('click',() => {
   if (recordBtn.classList.contains('recording')) stopRecording();
   else startRecording();
 });
-document.getElementById('fullscreenBtn').addEventListener('click', async () => {
+voiceFile.addEventListener('change',() => handleAudioFile(voiceFile.files && voiceFile.files[0]));
+voiceVolume.addEventListener('input',() => { narration.volume = Number(voiceVolume.value); });
+removeAudio.addEventListener('click',clearAudio);
+
+document.getElementById('fullscreenBtn').addEventListener('click',async () => {
   const stage = document.getElementById('stage');
   try {
     if (!document.fullscreenElement) await stage.requestFullscreen();
@@ -369,18 +591,25 @@ document.getElementById('fullscreenBtn').addEventListener('click', async () => {
     showToast('Tam ekran bu tarayıcıda açılamadı.');
   }
 });
-window.addEventListener('keydown', (event) => {
+
+window.addEventListener('keydown',(event) => {
   const target = event.target;
-  if (target && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName)) return;
+  if (target && ['INPUT','TEXTAREA','SELECT','BUTTON'].includes(target.tagName)) return;
   if (event.code === 'Space') {
     event.preventDefault();
-    if (currentTime >= DURATION) updateFilm(0);
+    if (currentTime >= FILM_DURATION) updateFilm(0);
     setPlaying(!playing);
   }
   if (event.key.toLowerCase() === 'r') {
     setPlaying(false);
     updateFilm(0);
+    syncNarrationToTimeline(true);
   }
+});
+
+window.addEventListener('beforeunload',() => {
+  narration.pause();
+  if (voiceObjectUrl) URL.revokeObjectURL(voiceObjectUrl);
 });
 
 try {
@@ -388,7 +617,7 @@ try {
 } catch (error) {
   console.error(error);
   loadingLayer.classList.add('hidden');
-  errorText.textContent = 'WebGL başlatılamadı. Güncel bir tarayıcı ve WebGL desteği gerekiyor.';
+  errorText.textContent = 'WebGL başlatılamadı. Güncel tarayıcı ve internet bağlantısı gerekiyor.';
   errorLayer.classList.remove('hidden');
   statusText.textContent = 'Sahne hatası';
 }
