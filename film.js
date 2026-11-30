@@ -113,6 +113,11 @@ function makeHuman(name, palette, scale = 1) {
   const torso = mesh(root,new THREE.CapsuleGeometry(0.28,0.48,4,10),jacket,[0,1.18,0]);
   mesh(root,new THREE.SphereGeometry(0.19,18,14),skin,[0,1.91,0],[0.88,1.03,0.88]);
   mesh(root,new THREE.SphereGeometry(0.195,18,12),hair,[0,2.02,-0.035],[1.02,0.72,1.02]);
+  const eyeMaterial = material('#20283a',0.42,0.05);
+  mesh(root,new THREE.SphereGeometry(0.027,12,10),eyeMaterial,[-0.072,1.94,0.17],[1,0.9,0.45]);
+  mesh(root,new THREE.SphereGeometry(0.027,12,10),eyeMaterial,[0.072,1.94,0.17],[1,0.9,0.45]);
+  mesh(root,new THREE.SphereGeometry(0.028,10,8),skin,[0,1.9,0.184],[0.8,1.1,0.65]);
+  mesh(root,new THREE.BoxGeometry(0.075,0.014,0.018),material('#704c50',0.85,0),[0,1.83,0.176]);
   mesh(root,new THREE.BoxGeometry(0.11,0.045,0.035),hair,[-0.085,1.94,0.17]);
   mesh(root,new THREE.BoxGeometry(0.11,0.045,0.035),hair,[0.085,1.94,0.17]);
   mesh(root,new THREE.CylinderGeometry(0.055,0.07,0.14,10),skin,[0,1.66,0]);
