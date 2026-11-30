@@ -45,7 +45,7 @@
           <div class="transport-right"><span class="duration-label">TOPLAM 06:00</span><button class="record-button" id="recordBtn" type="button">● VİDEO KAYDET</button></div>
         </div>
         <div class="ruler"><span>00:00</span><span>01:00</span><span>02:00</span><span>03:00</span><span>04:00</span><span>05:00</span><span>06:00</span></div>
-        <input id="timeline" class="timeline" type="range" min="0" max="360" step="0.1" value="0" aria-label="Film zaman çizelgesi">
+        <input id="timeline" class="timeline" type="range" min="0" max="360" step="0.1" value="0" aria-label="Film zaman çizelgesi"><div class="timeline-label" id="timelineLabel">SAHNE 01 — ŞEHRİN UYANIŞI</div>
         <div class="chapter-strip">
           <button class="chapter active" type="button" data-start="0"><b>01</b><span>Şehir</span></button>
           <button class="chapter" type="button" data-start="60"><b>02</b><span>Karartma</span></button>
@@ -57,7 +57,7 @@
       </section>
 
       <section class="audio-panel">
-        <div class="audio-heading"><div><strong>Seslendirme</strong><small>Kendi ses dosyanı ekle; dosya bilgisayarında kalır.</small></div><span id="audioStatus">Ses dosyası yok</span></div>
+        <div class="audio-heading"><div><strong>Seslendirme</strong><small>Kendi ses dosyanı ekle; dosya bilgisayarında kalır.</small></div><span id="audioStatus">Ses dosyası yok</span><span id="audioInfo" class="hidden" aria-hidden="true"></span></div>
         <div class="audio-controls">
           <label class="upload-button" for="voiceFile">＋ Ses dosyası seç</label><input id="voiceFile" class="file-input" type="file" accept="audio/*">
           <span class="voice-name" id="voiceName">Henüz dosya seçilmedi</span>
