@@ -238,7 +238,8 @@ function makeCharacters() {
       walkEnd:55+random()*7,
       speed:1.7+random()*0.8,
       phase:random()*Math.PI*2,
-      kind:'crowd'
+      kind:'crowd',
+      side
     });
   }
 }
@@ -264,6 +265,12 @@ function animateHuman(actor,time) {
   root.userData.head.rotation.x = 0;
   root.userData.head.rotation.y = 0;
   root.userData.head.rotation.z = 0;
+  if (actor.kind==='crowd' && time>=60 && time<120) {
+    root.rotation.y = actor.side < 0 ? Math.PI/2 : -Math.PI/2;
+    root.userData.head.rotation.y = actor.side < 0 ? 0.08 : -0.08;
+    root.userData.rightArm.shoulder.rotation.x = -0.35;
+    root.userData.rightArm.shoulder.rotation.z = actor.side < 0 ? -0.25 : 0.25;
+  }
 
   if (time>=60 && actor.kind!=='crowd') {
     root.rotation.y = actor.kind==='ece'?-0.32:0.3;
@@ -432,8 +439,8 @@ function buildCameraPaths() {
 
 function initScene() {
   scene = new THREE.Scene();
-  scene.background = new THREE.Color('#101a2d');
-  scene.fog = new THREE.FogExp2('#101a2d',0.0058);
+  scene.background = new THREE.Color('#18243a');
+  scene.fog = new THREE.FogExp2('#18243a',0.0052);
   camera = new THREE.PerspectiveCamera(43,1,0.1,360);
   camera.position.set(45,24,62);
 
