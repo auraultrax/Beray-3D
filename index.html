@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070a14">
+<meta name="description" content="Beray 3D ile kodla hazırlanan sinematik film deneyimi.">
+<title>SON IŞIK — Beray 3D</title><link rel="stylesheet" href="./film.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+<a class="brand" href="./"><span class="brand-mark">B<span>3</span></span><span class="brand-copy"><strong>BERAY 3D</strong><small>CODED FILM PROJECT</small></span></a>
+<div class="project-label"><span class="live-dot"></span> FİLM PROJESİ <i>/</i> ÖN GÖSTERİM 001</div>
+<div class="top-actions"><button class="ghost-button" id="fullscreenBtn" type="button">⛶ <span>Tam ekran</span></button><span class="version-label">PROTOTİP 0.1</span></div>
+</header>
+<main class="workspace">
+<section class="film-column">
+<div class="heading-row"><div><div class="eyebrow">İLK SİNEMATİK SAHNE <span></span></div><h1>SON IŞIK <em>— Bölüm I: Sinyal</em></h1></div><div class="render-status"><span class="status-dot"></span><span id="statusText">Sahne hazırlanıyor</span></div></div>
+<div class="stage" id="stage">
+<div id="sceneHost" class="scene-host" aria-label="3 boyutlu film sahnesi"></div><div class="letterbox letterbox-top"></div><div class="letterbox letterbox-bottom"></div>
+<div class="stage-meta"><span>BERAY PICTURES <b>•</b> 2149</span><span id="stageTime">00:00 / 00:30</span></div>
+<div class="intro-title" id="introTitle"><div class="intro-kicker">BERAY 3D ORIGINAL</div><div class="intro-main">SON IŞIK</div><div class="intro-sub">BÖLÜM I — SİNYAL</div></div>
+<div class="subtitle-wrap" aria-live="polite"><div class="subtitle-kicker" id="subtitleKicker">YIL 2149</div><div class="subtitle-text" id="subtitleText">Dünya artık uyumuyor.</div></div>
+<div class="stage-corner corner-left">4K CINEMATIC PREVIEW <span>•</span> REAL-TIME 3D</div><div class="stage-corner corner-right">SCENE 01 <span>•</span> TAKE 01</div>
+<div class="loading-layer" id="loadingLayer"><div class="loader"></div><strong>3D SAHNE YÜKLENİYOR</strong><span>Şehir ve ışıklar hazırlanıyor...</span></div>
+<div class="error-layer hidden" id="errorLayer"><strong>3D sahne başlatılamadı</strong><span id="errorText">WebGL desteğini ve internet bağlantısını kontrol et.</span></div>
+</div>
+<section class="timeline-panel">
+<div class="transport"><div class="transport-left"><button class="play-button" id="playBtn" type="button" aria-label="Oynat">▶</button><button class="icon-button" id="restartBtn" type="button" aria-label="Başa dön">↺</button><span class="time-readout" id="timeReadout">00:00 <i>/</i> 00:30</span></div>
+<div class="transport-right"><span class="render-label"><i></i> 30 FPS HEDEFİ</span><button class="record-button" id="recordBtn" type="button"><span class="record-dot"></span> VİDEO KAYDET</button></div></div>
+<div class="scrub-area"><div class="ruler"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span></div><input id="timeline" class="timeline" type="range" min="0" max="30" step="0.05" value="0" aria-label="Film zaman çizelgesi"><div class="timeline-track"><span class="track-dot"></span><span class="track-label">SAHNE 01 — ŞEHRİN UYANIŞI</span><span class="track-duration">00:30</span></div></div>
+</section>
+<div class="under-stage"><div class="tip"><span class="tip-icon">✦</span><span><strong>Ön izleme</strong> Oynat düğmesine bas veya zaman çizelgesini sürükleyerek sahneleri incele.</span></div><div class="keyboard-hint"><kbd>SPACE</kbd> Oynat / Duraklat <kbd>R</kbd> Baştan başlat</div></div>
+</section>
+<aside class="side-panel">
+<div class="panel-heading"><div><span class="eyebrow">PROJE BİLGİSİ</span><h2>Film dosyası</h2></div><span class="panel-badge">01</span></div>
+<div class="poster"><div class="poster-sky"><div class="poster-moon"></div><div class="poster-city"></div><div class="poster-beam"></div></div><div class="poster-copy"><span>BERAY 3D ORIGINAL</span><strong>SON<br>IŞIK</strong><small>BÖLÜM I — SİNYAL</small></div></div>
+<div class="info-block"><div class="info-row"><span>Tür</span><strong>Bilim kurgu / Gizem</strong></div><div class="info-row"><span>Format</span><strong>Gerçek zamanlı 3D</strong></div><div class="info-row"><span>Süre</span><strong>00:30 · İlk sahne</strong></div><div class="info-row"><span>Durum</span><strong class="state-ready">Ön izleme hazır</strong></div></div>
+<div class="scene-list"><div class="scene-list-heading"><span>SAHNE AKIŞI</span><span>01 / 04</span></div>
+<div class="scene-item active"><b>01</b><span><strong>Şehrin Uyanışı</strong><small>00:00 — 00:08</small></span><i>●</i></div>
+<div class="scene-item"><b>02</b><span><strong>Gökyüzündeki Sinyal</strong><small>00:08 — 00:16</small></span><i>○</i></div>
+<div class="scene-item"><b>03</b><span><strong>Son Işık</strong><small>00:16 — 00:24</small></span><i>○</i></div>
+<div class="scene-item"><b>04</b><span><strong>Bir Çağrı</strong><small>00:24 — 00:30</small></span><i>○</i></div></div>
+<div class="panel-note"><span>✧</span><div><strong>Bu bizim ilk çekimimiz.</strong><p>Şehir, kamera hareketleri, ışık ve animasyonlar kodla oluşturuluyor. Hikâyeyi birlikte geliştireceğiz.</p></div></div>
+<a class="script-link" href="./film/story.md" target="_blank" rel="noopener">Senaryo taslağını görüntüle <span>↗</span></a>
+</aside>
+</main>
+<footer class="footer"><span>BERAY 3D <i>/</i> SON IŞIK</span><span>KODLA ÜRETİLEN SİNEMATİK DENEYİM</span><span>© 2026 BERAY PROJECT</span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./film.js"></script>
+</body></html>
