@@ -1,83 +1,140 @@
 # SON IŞIK
 ## Bölüm I — Sinyal
-
-**Tür:** Bilim kurgu / Gizem  
+**Tür:** Bilim kurgu / Gizem / Macera  
 **Hedef süre:** 6 dakika (360 saniye)  
-**Yapım:** Beray 3D  
-**Durum:** İlk 3D film taslağı
+**Mekân:** 2149 yılında, Nova adlı dikey megaşehir  
+**Ana karakterler:** Ece Demir ve Aras Kaya
 
-### Logline
+## Karakterler
 
-2149 yılında, geceleri hiç kararmayan bir megaşehirde bütün ışıklar bir anda söner. Şehrin merkezindeki eski sinyal kulesi yeniden çalışır. Gökyüzünden gelen bilinmeyen bir çağrı, Dünya'da yalnız olmadıklarını düşündürür.
+### Ece Demir — 26
+Nova Şehri'nin enerji altyapısında çalışan genç bir mühendistir. Pratik, cesur ve meraklıdır. Şehrin enerji sistemlerinin neden durduğunu anlamaya çalışır. Eski sinyal kulesinin beklenmedik biçimde çalıştığını ilk fark eden kişidir.
+
+### Aras Kaya — 29
+Şehrin kapatılmış sinyal arşivinin eski görevlisidir. Sakin, dikkatli ve geçmiş kayıtları iyi bilen biridir. Kuledeki sembolün arşivlerde gördüğü bir işaretle aynı olduğunu anlar.
+
+### Şehir sakinleri
+İlk sahnede meydan ve caddelerde yürüyen insanlar görülür. Karartma sırasında dururlar, etraflarına bakarlar ve kuleye yönelirler. Kalabalık, şehrin gerçekten yaşadığını hissettiren arka plan hareketlerini sağlar.
 
 ---
 
+# TAM 6 DAKİKALIK SENARYO
+
 ## SAHNE 01 — ŞEHRİN UYANIŞI
-**00:00–01:00 · 60 saniye**
+**00:00–01:00 | Gece | Nova Şehri**
 
-Gece. Kamera, uçsuz bucaksız gökdelenlerin arasından şehrin merkezine doğru süzülür. Pencerelerde binlerce ışık yanar. Uzakta, eski sinyal kulesi şehrin siluetinden yükselir.
+**Görüntü:** Kamera gökdelenlerin arasından süzülür. Ulaşım kapsülleri uzakta ilerler. Kaldırımda insanlar yürür. Ece elindeki küçük enerji ölçeri kontrol eder. Aras, meydanın kenarında eski bir veri çantasını taşır.
 
-**Seslendirme için taslak:**
+**Ece:** “Bu şehrin gecesi hiç bitmiyor.”
 
-“Yıl 2149. İnsanlık, gecenin hiç bitmediği bir şehir kurmuştu. Her pencere bir hayatı, her ışık bir umudu saklıyordu. O geceye kadar…”
+**Aras:** “Işıklar hiç sönmez. Kayıtlarda bile yok.”
+
+**Ece:** “Bazen hiç değişmeyen şeyler, en büyük sırrı saklar.”
+
+**Aras:** “Yine o eski kuleyi mi düşünüyorsun?”
+
+**Ece:** “Dün gece enerji ağına oradan gelen bir titreşim kaydettim.”
+
+**Görüntü:** Kamera ikilinin yanından geçer, merkezdeki kuleyi gösterir. Ece bir anda durur ve kuleyi işaret eder.
+
+**Ece:** “Aras... kuleye bak!”
 
 ## SAHNE 02 — KARARTMA
-**01:00–02:00 · 60 saniye**
+**01:00–02:00 | Nova Meydanı**
 
-Şehrin ışıkları birer birer söner. Sokaklar karanlığa gömülür. Kamera yüksek bir noktadan sessiz şehri izler. Kuledeki tek mavi ışık yanmaya devam eder.
+**Görüntü:** Binaların ışıkları sırayla söner. Reklam panoları kapanır. İnsanlar yürümeyi bırakır. Bir çocuk ailesinin elini tutar; insanlar meydanın ortasında şaşkınlıkla çevrelerine bakar. Ece enerji ölçerini açar.
 
-**Seslendirme için taslak:**
+**Şehir anonsu:** “Merkezi enerji ağıyla bağlantı kesildi. Lütfen sakin kalın.”
 
-“Önce bir sokak karardı. Sonra bir mahalle. Birkaç saniye içinde bütün şehir sustu. Fakat merkezdeki kule hâlâ yanıyordu.”
+**Ece:** “Bütün hatlar gitti!”
+
+**Aras:** “Bu sıradan bir kesinti değil. Birisi sistemi kapattı.”
+
+**Ece:** “Ama neden yalnızca kule hâlâ yanıyor?”
+
+**Görüntü:** Kamera kuledeki mavi ışığa yaklaşır. Kalabalık yavaşça o yöne döner.
+
+**Aras:** “Çünkü kule şehrin enerjisini kullanmıyor. Başka bir kaynağa bağlı.”
 
 ## SAHNE 03 — GÖKYÜZÜNDEKİ SİNYAL
-**02:00–03:00 · 60 saniye**
+**02:00–03:00 | Meydan ve gökyüzü**
 
-Kamera gökyüzüne yükselir. Yıldızların arasından parlak bir iz geçer. Kule, göğe doğru mavi bir ışık huzmesi gönderir. Uzakta geometrik bir ışık halkası belirir.
+**Görüntü:** Rüzgâr yükselir. Yüksek binaların arasındaki bulutlarda ince bir ışık çizgisi belirir. Yıldızların arasında geometrik bir halka açılır. Ece ve Aras başlarını kaldırır; etraftaki insanlar da gökyüzüne bakar.
 
-**Seslendirme için taslak:**
+**Ece:** “Gökyüzünde bir şey var...”
 
-“Gökbilim istasyonları daha önce böyle bir sinyal kaydetmemişti. Kaynağı bilinmiyordu. Ancak sinyal, sanki bir cevap bekliyordu.”
+**Aras:** “Bu sinyal eski arşivdeki işaretle aynı.”
+
+**Ece:** “Yani bizi mi çağırıyor?”
+
+**Aras:** “Belki de yıllardır bir cevap bekliyordu.”
+
+**Görüntü:** Kule tepesindeki halka dönmeye başlar. Mavi ışık gökyüzüne doğru yükselir. Ece'nin enerji ölçerinde bilinmeyen bir sembol görünür.
+
+**Ece:** “Bu sembol... daha önce gördüm.”
 
 ## SAHNE 04 — KULE
-**03:00–04:00 · 60 saniye**
+**03:00–04:00 | Sinyal kulesi**
 
-Kamera kulenin çevresinde dolaşarak tepesine yaklaşır. Eski halkalar dönmeye başlar. Işık düzenli aralıklarla titreşir. Sistem, uzun yıllar sonra ilk kez bir mesaj gönderir.
+**Görüntü:** Kamera kulenin kaidesinden tepesine doğru çıkar. Ece ve Aras kuleye yaklaşır. Eski metal kapının üzerinde aynı sembol vardır. Aras çantasından bir veri okuyucu çıkarır.
 
-**Seslendirme için taslak:**
+**Aras:** “Kulenin tasarımı şehirden daha eski. Kimse ne işe yaradığını çözemedi.”
 
-“Bu kule, şehirden bile daha eskiydi. Kimse onu kimin yaptığını bilmiyordu. Şimdi ise yıllardır beklediği görevi hatırlamış gibiydi.”
+**Ece:** “Belki de yanlış soruyu sorduk. Kule bir makine değil... bir verici.”
+
+**Aras:** “Sinyal bir cevap bekliyor.”
+
+**Görüntü:** Ece elini kapının yanındaki ışıklı panele yaklaştırır. Panel tepki verir. Kuledeki halkalar hareketlenir ve mavi ışık güçlenir.
+
+**Ece:** “Bir şey açılıyor!”
+
+**Aras:** “Geri çekil. Ne olduğunu bilmiyoruz.”
 
 ## SAHNE 05 — MİSAFİR
-**04:00–05:00 · 60 saniye**
+**04:00–05:00 | Şehrin üstü**
 
-Bulutların arasından sessiz, ışıklı bir araç çıkar. Kuleye doğru yaklaşır ve şehrin üzerinde durur. Kamera aracın çevresini yavaşça dolaşır. Araç saldırmaz; yalnızca sinyal verir.
+**Görüntü:** Bulutların arasında büyük bir gölge belirir. Işıklı, sessiz bir araç yavaşça görünür. İnsanlar meydanda geri çekilir. Ece gözlerini gökyüzünden ayırmaz.
 
-**Seslendirme için taslak:**
+**Ece:** “Şuna bak! Bulutların arasında!”
 
-“Bulutların ardında bir şekil belirdi. Ne bir uçaktı ne de insanlığın bildiği başka bir araç. Şehirdeki tek ışığa doğru yaklaşıyordu.”
+**Aras:** “Yaklaşıyor. Sakın gözünü ayırma.”
+
+**Görüntü:** Araç şehrin üzerinde durur. Alt kısmında halka biçiminde ışıklar yanar. Kuleye doğru ince bir ışık gönderir.
+
+**Ece:** “Bizi bulmuşlar...”
+
+**Aras:** “Hayır. Belki de biz onları bulduk.”
 
 ## SAHNE 06 — BİR ÇAĞRI
-**05:00–06:00 · 60 saniye**
+**05:00–06:00 | Kule ve uzak gökyüzü**
 
-Kuleden ikinci bir sinyal yükselir. Çok uzaklarda başka bir ışık yanar. Kamera yavaşça gökyüzüne çekilir. Görüntü kararırken ekranda “SİNYAL ALINDI” yazısı belirir.
+**Görüntü:** Kule yeniden ışık gönderir. Araçtaki ışıklar birer birer yanıp söner. Uzak ufukta ikinci bir ışık belirir. Kamera Ece ile Aras'ın arkasından yavaşça yükselir. Şehirde bazı ışıklar geri gelir.
 
-**Seslendirme için taslak:**
+**Aras:** “Kule yeniden sinyal gönderiyor.”
 
-“Cevap gelmişti. Ama cevap, düşündükleri kadar yakın değildi. İnsanlık ilk kez gökyüzüne baktığında, orada kendisini bekleyen başka bir dünyanın olduğunu anladı.”
+**Ece:** “Bir cevap daha geldi. Yalnız değiliz.”
+
+**Aras:** “Bu yalnızca bir mesaj değil. Bir davet.”
+
+**Ece:** “Peki ya cevap verirsek?”
+
+**Aras:** “O zaman artık hiçbir şey eskisi gibi olmayacak.”
+
+**Görüntü:** Gökyüzündeki ikinci ışık büyür. Görüntü yavaşça kararır.
+
+**Anlatıcı:** “İnsanlık, ilk kez kendisine cevap veren bir gökyüzü gördü.”
 
 **Ekran yazısı:**
 
-SON IŞIK  
-DEVAM EDECEK
+# SON IŞIK
+## DEVAM EDECEK
 
 ---
 
-### Yapım notları
+## Yönetmen ve animasyon notları
 
-- Bu, seslendirme ve son kurgu için başlangıç senaryosudur; diyaloglar ve metinler değiştirilebilir.
-- Seslendirme dosyası film arayüzünden bilgisayardan seçilir. Dosya GitHub deposuna yüklenmez.
-- İlk prototipte 3D şehir, kamera yolları, sinyal kulesi, ışık halkası ve araç prosedürel olarak kodla oluşturulur.
-- WebM dışa aktarma gerçek zamanlı çalışır; altı dakikalık videonun kaydı yaklaşık altı dakika oynatım gerektirir.
-- Ses ve görüntüyü birlikte kaydetme tarayıcının MediaRecorder ve medya yakalama desteğine bağlıdır.
-- İlk taslakta gerçek oyuncu performansı, dudak senkronizasyonu, müzik ve profesyonel ses miksajı henüz yoktur.
+- Ece ve Aras sahnelerde görünür, yürür, durur, kollarıyla işaret eder ve sinyale doğru başlarını kaldırır.
+- Şehir sakinleri ilk iki sahnede meydan ve cadde boyunca yürür; karartma anında durup kuleye döner.
+- Ana karakterlerin yüz, saç, kıyafet ve vücut tasarımları ilk prosedürel 3D taslaktır. İleride ayrıntılı model ve yüz animasyonlarıyla değiştirilebilir.
+- Diyalog metinleri, seslendirme için zaman kodlarına göre bölünmüştür. Senin kaydedeceğin ses dosyası film zaman çizelgesine eklenebilir.
+- Mevcut sürümde karakterlerin vücut ve kol/bacak hareketleri kodla oluşturulur; gerçekçi dudak senkronizasyonu henüz yoktur.
