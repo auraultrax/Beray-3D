@@ -29,8 +29,8 @@ const audioInfo = document.getElementById('audioInfo');
 const removeAudio = document.getElementById('removeAudio');
 
 const SCENES = [
-  { name: 'ŞEHRİN UYANIŞI', title: 'Şehrin Uyanışı', start: 0, camera: [[45,24,62],[33,18,48],[22,13,34],[13,9,22]], target: [[0,6,-4],[0,6,-4],[0,7,-5],[0,8,-5]] },
-  { name: 'KARARTMA', title: 'Karartma', start: 60, camera: [[13,15,22],[7,19,15],[-5,20,19],[-15,17,25]], target: [[0,8,-4],[0,12,-6],[0,12,-6],[0,10,-6]] },
+  { name: 'ŞEHRİN UYANIŞI', title: 'Şehrin Uyanışı', start: 0, camera: [[45,24,62],[33,18,48],[18,10,27],[5,4.5,18]], target: [[0,6,-4],[0,6,-4],[0,4,3],[0,1.25,8]] },
+  { name: 'KARARTMA', title: 'Karartma', start: 60, camera: [[8,6,18],[2,5,14],[-5,7,15],[-15,17,25]], target: [[0,1.4,8],[0,1.5,7],[0,9,-4],[0,10,-6]] },
   { name: 'GÖKYÜZÜNDEKİ SİNYAL', title: 'Gökyüzündeki Sinyal', start: 120, camera: [[10,20,18],[5,29,2],[-8,37,-18],[-20,31,-33]], target: [[0,19,-25],[0,24,-32],[-4,27,-38],[-8,26,-42]] },
   { name: 'KULE', title: 'Kule', start: 180, camera: [[15,12,24],[10,9,15],[6,8,7],[2,10,1]], target: [[0,8,-5],[0,9,-5],[0,11,-5],[0,13,-5]] },
   { name: 'MİSAFİR', title: 'Misafir', start: 240, camera: [[8,19,5],[1,18,4],[-7,16,-1],[-2,21,-12]], target: [[0,17,-12],[0,17,-15],[0,18,-16],[0,19,-17]] },
@@ -38,27 +38,30 @@ const SCENES = [
 ];
 
 const CAPTIONS = [
-  [0,'YIL 2149','Dünya artık uyumuyor.'],
-  [18,'ŞEHRİN MERKEZİ','Milyonlarca pencere, milyonlarca hayat.'],
-  [42,'23:59','Ve sonra zaman durmuş gibi oldu.'],
-  [60,'SAHNE 02 — KARARTMA','Şehrin ışıkları birer birer söndü.'],
-  [82,'SESSİZLİK','Geriye yalnızca rüzgârın sesi kaldı.'],
-  [105,'TEK BİR IŞIK','Merkezdeki kule hâlâ yanıyordu.'],
-  [120,'SAHNE 03 — SİNYAL','Gökyüzünde bir iz belirdi.'],
-  [145,'BİLİNMEYEN KAYNAK','Sinyal, Dünya dışından geliyordu.'],
-  [170,'YANIT','Kule ilk kez karşılık verdi.'],
-  [180,'SAHNE 04 — KULE','Eski sistem yeniden çalışmaya başladı.'],
-  [205,'SİNYAL GÜÇLENİYOR','Her titreşim, şehre yeni bir umut yayıyordu.'],
-  [230,'BAĞLANTI KURULDU','Bir mesaj gönderildi.'],
-  [240,'SAHNE 05 — MİSAFİR','Bulutların arasında bir gölge hareket etti.'],
-  [260,'YAKLAŞMA','Gökyüzündeki ışık, kuleye doğru indi.'],
-  [282,'İLK TEMAS','Bilinmeyen araç sessizce bekledi.'],
-  [300,'SAHNE 06 — BİR ÇAĞRI','Kuleden ikinci bir sinyal yükseldi.'],
-  [325,'SİNYAL ALINDI','Uzaklardan bir ışık daha yanıt verdi.'],
-  [347,'SON IŞIK','Bu, yalnızca başlangıçtı.']
+  [0,'ECE','Bu şehrin gecesi hiç bitmiyor.'],
+  [17,'ARAS','Işıklar hiç sönmez. Kayıtlarda bile yok.'],
+  [39,'ECE','Aras... kuleye bak!'],
+  [60,'ŞEHİR ANONSU','Merkezi enerji ağıyla bağlantı kesildi. Lütfen sakin kalın.'],
+  [78,'ARAS','Bu sıradan bir kesinti değil. Birisi sistemi kapattı.'],
+  [104,'ECE','O kule hâlâ çalışıyor. Oraya gitmeliyiz.'],
+  [120,'ECE','Gökyüzünde bir şey var...'],
+  [143,'ARAS','Bu sinyal eski arşivdeki işaretle aynı.'],
+  [166,'ECE','Yani bizi mi çağırıyor?'],
+  [180,'ARAS','Kulenin tasarımı şehirden daha eski.'],
+  [202,'ECE','Bu sembolü daha önce gördüm.'],
+  [224,'ARAS','Sinyal bir cevap bekliyor.'],
+  [240,'ECE','Şuna bak! Bulutların arasında!'],
+  [258,'ARAS','Yaklaşıyor. Sakın gözünü ayırma.'],
+  [282,'ECE','Bizi bulmuşlar...'],
+  [300,'ARAS','Kule yeniden sinyal gönderiyor.'],
+  [324,'ECE','Bir cevap daha geldi. Yalnız değiliz.'],
+  [347,'ANLATICI','İnsanlık, ilk kez kendisine cevap veren bir gökyüzü gördü.']
 ];
 
 let scene, camera, renderer, cityGroup, towerGroup, towerBeacon, beam, beamMaterial;
+let heroCharacters = [];
+let pedestrians = [];
+
 let shipGroup, signalRing, distantSignal, starField, moon;
 let cameraPaths = [];
 let targetPaths = [];
@@ -96,6 +99,118 @@ function mesh(parent, geometry, mat, position, scale) {
   object.receiveShadow = true;
   parent.add(object);
   return object;
+}
+
+
+function makeHuman(name, palette, scale = 1) {
+  const root = new THREE.Group();
+  root.name = name;
+  const jacket = material(palette.jacket,0.78,0.08);
+  const trousers = material(palette.trousers,0.82,0.06);
+  const skin = material(palette.skin,0.88,0.02);
+  const hair = material(palette.hair,0.9,0.01);
+  const shoes = material('#182338',0.78,0.12);
+  const torso = mesh(root,new THREE.CapsuleGeometry(0.28,0.48,4,10),jacket,[0,1.18,0]);
+  mesh(root,new THREE.SphereGeometry(0.19,18,14),skin,[0,1.91,0],[0.88,1.03,0.88]);
+  mesh(root,new THREE.SphereGeometry(0.195,18,12),hair,[0,2.02,-0.035],[1.02,0.72,1.02]);
+  mesh(root,new THREE.BoxGeometry(0.11,0.045,0.035),hair,[-0.085,1.94,0.17]);
+  mesh(root,new THREE.BoxGeometry(0.11,0.045,0.035),hair,[0.085,1.94,0.17]);
+  mesh(root,new THREE.CylinderGeometry(0.055,0.07,0.14,10),skin,[0,1.66,0]);
+  const leftLeg = new THREE.Group();
+  const rightLeg = new THREE.Group();
+  leftLeg.position.set(-0.14,0.87,0);
+  rightLeg.position.set(0.14,0.87,0);
+  root.add(leftLeg,rightLeg);
+  for (const leg of [leftLeg,rightLeg]) {
+    mesh(leg,new THREE.CapsuleGeometry(0.115,0.42,3,8),trousers,[0,-0.32,0]);
+    mesh(leg,new THREE.BoxGeometry(0.22,0.12,0.36),shoes,[0,-0.66,0.075]);
+  }
+  const leftArm = new THREE.Group();
+  const rightArm = new THREE.Group();
+  leftArm.position.set(-0.34,1.45,0);
+  rightArm.position.set(0.34,1.45,0);
+  root.add(leftArm,rightArm);
+  for (const arm of [leftArm,rightArm]) {
+    mesh(arm,new THREE.CapsuleGeometry(0.09,0.42,3,8),jacket,[0,-0.25,0]);
+    mesh(arm,new THREE.SphereGeometry(0.09,12,10),skin,[0,-0.51,0.01]);
+  }
+  if (name === 'ARAS KAYA') {
+    mesh(root,new THREE.BoxGeometry(0.38,0.42,0.15),material('#344b67',0.7,0.12),[0,1.18,-0.27]);
+    mesh(root,new THREE.BoxGeometry(0.26,0.06,0.035),material('#8ad8e8',0.4,0.3),[0,1.2,-0.36]);
+  }
+  root.scale.setScalar(scale);
+  root.userData = {name,torso,leftLeg,rightLeg,leftArm,rightArm,head:root.children[1],phase:Math.random()*Math.PI*2,baseY:0};
+  return root;
+}
+
+function makeCharacters() {
+  const ece = makeHuman('ECE DEMİR',{jacket:'#7565bd',trousers:'#29364d',skin:'#d9a98d',hair:'#30243b'},1.02);
+  const aras = makeHuman('ARAS KAYA',{jacket:'#347e8d',trousers:'#26384c',skin:'#bd8b70',hair:'#292d39'},1.08);
+  ece.position.set(-1.8,0,11.5);
+  aras.position.set(2.2,0,14);
+  scene.add(ece,aras);
+  heroCharacters = [
+    {root:ece,start:new THREE.Vector3(-1.8,0,11.5),end:new THREE.Vector3(-1.1,0,4.2),walkStart:0,walkEnd:47,speed:2.25,phase:0,kind:'ece'},
+    {root:aras,start:new THREE.Vector3(2.2,0,14),end:new THREE.Vector3(1.4,0,6.2),walkStart:7,walkEnd:53,speed:2.05,phase:1.4,kind:'aras'}
+  ];
+
+  const crowdColors = [
+    {jacket:'#bd805c',trousers:'#33465c',skin:'#d3a080',hair:'#3a2c2b'},
+    {jacket:'#526e99',trousers:'#29364d',skin:'#e0b99b',hair:'#574334'},
+    {jacket:'#7c8d68',trousers:'#3d4656',skin:'#bd8b70',hair:'#292d39'},
+    {jacket:'#9b6d91',trousers:'#313b51',skin:'#d9a98d',hair:'#30243b'}
+  ];
+  const random = seeded(8877);
+  for (let i = 0; i < 12; i += 1) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const z = -8 + Math.floor(i / 2) * 7.2;
+    const x = side * (4.2 + random() * 1.3);
+    const person = makeHuman('ŞEHİR SAKİNİ '+String(i+1).padStart(2,'0'),crowdColors[i % crowdColors.length],0.58 + random()*0.12);
+    person.position.set(x,0,z);
+    scene.add(person);
+    pedestrians.push({
+      root:person,
+      start:new THREE.Vector3(x,0,z + (side > 0 ? -4 : 4)),
+      end:new THREE.Vector3(x + side * 0.4,0,z + (side > 0 ? 5 : -5)),
+      walkStart:random()*12,
+      walkEnd:55 + random()*7,
+      speed:1.7 + random()*0.8,
+      phase:random()*Math.PI*2,
+      kind:'crowd'
+    });
+  }
+}
+
+function animateHuman(actor,time) {
+  const root = actor.root;
+  const duration = Math.max(0.01,actor.walkEnd - actor.walkStart);
+  const progress = THREE.MathUtils.clamp((time - actor.walkStart)/duration,0,1);
+  const walking = time >= actor.walkStart && time < actor.walkEnd;
+  const eased = progress*progress*(3-2*progress);
+  root.position.lerpVectors(actor.start,actor.end,eased);
+  const phase = time*actor.speed + actor.phase;
+  const stride = walking ? 0.58 : 0.025;
+  const step = Math.sin(phase)*stride;
+  root.userData.leftLeg.rotation.x = step;
+  root.userData.rightLeg.rotation.x = -step;
+  root.userData.leftArm.rotation.x = -step*0.8;
+  root.userData.rightArm.rotation.x = step*0.8;
+  root.userData.torso.rotation.z = walking ? Math.sin(phase*0.5)*0.025 : Math.sin(time*1.1+actor.phase)*0.012;
+  root.userData.head.rotation.x = time > 122 ? -0.22 : 0;
+  if (actor.kind === 'ece' && time > 43 && time < 72) {
+    root.userData.rightArm.rotation.x = -0.95;
+    root.userData.rightArm.rotation.z = -0.2;
+  }
+  if (actor.kind === 'aras' && time > 60 && time < 103) {
+    root.userData.leftArm.rotation.x = -0.75;
+    root.userData.head.rotation.z = Math.sin(time*1.5)*0.08;
+  }
+  if (time >= 240) {
+    root.userData.head.rotation.x = -0.38;
+    root.rotation.y = actor.kind === 'ece' ? -0.22 : 0.18;
+  } else if (time >= 60) {
+    root.rotation.y = actor.kind === 'ece' ? -0.12 : 0.14;
+  }
 }
 
 function makeCity() {
@@ -233,8 +348,8 @@ function buildCameraPaths() {
 
 function initScene() {
   scene = new THREE.Scene();
-  scene.background = new THREE.Color('#080d1b');
-  scene.fog = new THREE.FogExp2('#080d1b',0.0065);
+  scene.background = new THREE.Color('#101a2d');
+  scene.fog = new THREE.FogExp2('#101a2d',0.0058);
   camera = new THREE.PerspectiveCamera(43,1,0.1,360);
   camera.position.set(45,24,62);
 
@@ -275,6 +390,7 @@ function initScene() {
   scene.add(makeShip());
   scene.add(makeSignalRing());
   scene.add(makeDistantSignal());
+  makeCharacters();
   buildCameraPaths();
 
   resize();
@@ -381,6 +497,8 @@ function updateFilm(time) {
     distantSignal.scale.setScalar(pulse);
   }
   if (starField) starField.rotation.y = currentTime * 0.0008;
+  for (const actor of heroCharacters) animateHuman(actor,currentTime);
+  for (const actor of pedestrians) animateHuman(actor,currentTime);
 
   updateSceneSelection(index);
   updateCaptions(currentTime);
