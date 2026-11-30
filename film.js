@@ -117,7 +117,7 @@ function makeTower() {
   }
 
   beam = addMesh(group, new THREE.ConeGeometry(5.6, 17, 40, 1, true), new THREE.MeshBasicMaterial({ color: '#8cbdff', transparent: true, opacity: 0.075, side: THREE.DoubleSide, depthWrite: false }), [0, 23.2, 0]);
-  beam.rotation.x = Math.PI;
+  // ConeGeometry already points upward along the tower's vertical axis.
   tower = group;
   beacon = top;
   return group;
