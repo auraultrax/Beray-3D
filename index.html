@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="FOREVER 3D Studio — tarayıcıda 3D animasyon sahnesi oluştur ve kaydet.">
+  <title>FOREVER 3D Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FOREVER Studio ana sayfa">
+        <span class="brand-mark">∞</span>
+        <span class="brand-copy"><strong>FOREVER</strong><small>3D MOVIE STUDIO</small></span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span> TARAYICI STÜDYOSU <span class="topbar-divider">/</span> <span id="projectName">İlk Animasyon</span></div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="helpBtn" title="Kullanım bilgisi" aria-label="Kullanım bilgisi">?</button>
+        <button class="save-button" id="recordBtn"><span class="record-dot"></span> Video Kaydet</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-column">
+        <div class="stage-heading">
+          <div>
+            <div class="eyebrow">SAHNE 01 <span class="eyebrow-line"></span> 3D ÖNİZLEME</div>
+            <h1>İlk Animasyonun</h1>
+          </div>
+          <div class="stage-heading-right">
+            <span class="status-pill"><span class="status-dot"></span> <span id="renderStatus">Hazır</span></span>
+            <button class="subtle-button" id="resetCameraBtn">↗ Kamerayı sıfırla</button>
+          </div>
+        </div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <div class="stage-top-label"><span class="tiny-square"></span> VIEWPORT <span class="muted-label">· 1280 × 720</span></div>
+          <div id="sceneHost" aria-label="Etkileşimli 3D animasyon sahnesi"></div>
+          <div class="stage-vignette"></div>
+          <div class="stage-bottom-left"><span class="key-hint">SOL TIK + SÜRÜKLE</span> Kamerayı döndür <span class="hint-separator">·</span> <span class="key-hint">TEKERLEK</span> Yakınlaştır</div>
+          <div class="stage-bottom-right" id="timeOverlay">00:00 / 00:15</div>
+          <div class="loading-overlay" id="loadingOverlay"><div class="loader-ring"></div><strong>3D sahne hazırlanıyor</strong><span>Forever dünyası oluşturuluyor...</span></div>
+          <div class="error-overlay hidden" id="errorOverlay"><strong>3D sahne yüklenemedi</strong><span id="errorMessage">İnternet bağlantını kontrol edip sayfayı yenile.</span></div>
+        </div>
+
+        <div class="timeline-panel">
+          <div class="timeline-toolbar">
+            <div class="playback-controls">
+              <button class="play-button" id="playBtn" aria-label="Oynat"><span class="play-icon">▶</span></button>
+              <button class="small-control" id="restartBtn" title="Başa dön">↺</button>
+              <span class="time-readout" id="timeReadout">00:00 <i>/</i> 00:15</span>
+            </div>
+            <div class="timeline-actions">
+              <span class="fps-label"><span class="fps-dot"></span> 30 FPS</span>
+              <button class="small-control" id="fullscreenBtn" title="Tam ekran" aria-label="Tam ekran">⛶</button>
+            </div>
+          </div>
+          <div class="scrubber-wrap">
+            <div class="ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
+            <input id="timeline" class="timeline" type="range" min="0" max="15" step="0.01" value="0" aria-label="Zaman çizelgesi">
+            <div class="timeline-track"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="timeline-caption"><span><span class="track-color"></span> KARAKTER ANİMASYONU</span><span>Tek sahne · 15 saniye</span></div>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="inspector-header"><div><div class="eyebrow">DÜZENLEME</div><h2>Sahne Paneli</h2></div><span class="panel-menu">•••</span></div>
+        <section class="panel-section">
+          <div class="section-title"><span class="section-icon">▧</span> SAHNE ORTAMI <span class="section-line"></span></div>
+          <label class="field-label" for="environment">Ortam seç</label>
+          <div class="select-wrap"><select id="environment"><option value="city">Neon Şehir</option><option value="studio">Minimal Stüdyo</option><option value="space">Uzay İstasyonu</option></select><span>⌄</span></div>
+          <div class="environment-preview" id="environmentPreview">
+            <div class="preview-sky"><span class="preview-sun"></span><span class="preview-building b1"></span><span class="preview-building b2"></span><span class="preview-building b3"></span><span class="preview-building b4"></span></div>
+            <div class="preview-caption"><span>NEON CITY</span><span class="preview-active">● AKTİF</span></div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title"><span class="section-icon">◇</span> KARAKTER <span class="section-line"></span></div>
+          <div class="object-card">
+            <div class="object-thumb"><div class="mini-robot"><i></i><b></b><em></em></div></div>
+            <div class="object-info"><strong>Nova Bot</strong><span>3D Karakter · Prosedürel</span><small><span class="green-dot"></span> Sahneye eklendi</small></div>
+            <span class="object-menu">•••</span>
+          </div>
+          <div class="field-row"><label for="characterScale">Karakter boyutu</label><output id="scaleOutput">1.0×</output></div>
+          <input class="control-range" id="characterScale" type="range" min="0.7" max="1.5" value="1" step="0.05">
+          <div class="range-ends"><span>Küçük</span><span>Büyük</span></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title"><span class="section-icon">◉</span> ANİMASYON <span class="section-line"></span></div>
+          <label class="field-label" for="motion">Hareket türü</label>
+          <div class="select-wrap"><select id="motion"><option value="walk">Neşeli yürüyüş</option><option value="idle">Yerinde bekleme</option><option value="dance">Dans</option></select><span>⌄</span></div>
+          <div class="field-row speed-row"><label for="speed">Hareket hızı</label><output id="speedOutput">1.0×</output></div>
+          <input class="control-range" id="speed" type="range" min="0.3" max="2" value="1" step="0.1">
+          <div class="range-ends"><span>Yavaş</span><span>Hızlı</span></div>
+        </section>
+
+        <section class="panel-section lighting-section">
+          <div class="section-title"><span class="section-icon">☼</span> IŞIKLANDIRMA <span class="section-line"></span></div>
+          <div class="toggle-row"><div><strong>Parıltı efektleri</strong><span>Neon ışık yansımaları</span></div><label class="switch"><input type="checkbox" id="glowToggle" checked><span></span></label></div>
+          <div class="toggle-row"><div><strong>Gölge</strong><span>Zemin gölgesini göster</span></div><label class="switch"><input type="checkbox" id="shadowToggle" checked><span></span></label></div>
+        </section>
+        <div class="inspector-footer"><span class="footer-orbit">∞</span><div><strong>Hayal et. Tasarla. Canlandır.</strong><span>FOREVER STUDIO · WEB EDITION</span></div></div>
+      </aside>
+    </main>
+    <footer class="app-footer"><span>FOREVER STUDIO <span class="footer-sep">/</span> WEB EDITION 0.1</span><span>Bu proje tarayıcında çalışır. Değişiklikler otomatik kaydedilmez.</span><span class="footer-right">MADE FOR CREATORS <b>✦</b></span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-modal"><button class="modal-close" id="closeHelp" aria-label="Kapat">×</button><div class="eyebrow">HIZLI BAŞLANGIÇ</div><h2 id="helpTitle">FOREVER Studio nasıl kullanılır?</h2><p>Bu ilk sürüm, tarayıcıda çalışan örnek bir 3D animasyon stüdyosudur.</p><div class="help-step"><b>01</b><span><strong>Sahneyi keşfet</strong>3D alanda sol fare tuşuyla sürükleyerek kamerayı döndür, tekerlekle yakınlaş.</span></div><div class="help-step"><b>02</b><span><strong>Görünümü değiştir</strong>Sağ panelden ortamı, karakter boyutunu ve animasyon türünü seç.</span></div><div class="help-step"><b>03</b><span><strong>Animasyonu kaydet</strong>Oynat düğmesine bas veya “Video Kaydet” ile 15 saniyelik WebM video oluştur.</span></div><div class="help-note">Not: Three.js kütüphanesi internet üzerinden yüklenir. Video kaydı için güncel bir Chrome, Edge veya Firefox önerilir.</div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
