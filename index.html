@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf2fa">
-  <meta name="description" content="SON IŞIK — Beray 3D ile kodlanmış altı dakikalık bilim kurgu kısa filmi.">
+  <meta name="theme-color" content="#f2f5fa">
+  <meta name="description" content="SON IŞIK — Beray 3D kısa film stüdyosu.">
   <title>SON IŞIK — Beray 3D</title>
   <link rel="stylesheet" href="./film.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
@@ -12,95 +12,88 @@
 <body>
 <div class="app-shell">
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Beray 3D"><span class="brand-mark">B<span>3</span></span><span class="brand-copy"><strong>BERAY 3D</strong><small>CODED FILM PROJECT</small></span></a>
-    <div class="project-label"><span class="live-dot"></span> FİLM PROJESİ <i>/</i> 6 DAKİKALIK KURGU</div>
-    <div class="top-actions"><button class="ghost-button" id="fullscreenBtn" type="button">⛶ <span>Tam ekran</span></button><span class="version-label">DIRECTOR'S CUT 0.2</span></div>
+    <a class="brand" href="./" aria-label="Beray 3D ana sayfa">
+      <span class="brand-mark">B3</span>
+      <span class="brand-copy"><strong>BERAY 3D</strong><small>FILM STUDIO</small></span>
+    </a>
+    <div class="project-title"><span class="project-dot"></span><strong>SON IŞIK</strong><span>·</span><span>6 dakikalık kısa film</span></div>
+    <button class="ghost-button" id="fullscreenBtn" type="button">⛶ <span>Tam ekran</span></button>
   </header>
 
   <main class="workspace">
     <section class="film-column">
       <div class="heading-row">
-        <div><div class="eyebrow">BERAY 3D ORIGINAL <span></span></div><h1>SON IŞIK <em>— Bölüm I: Sinyal</em></h1></div>
-        <div class="render-status"><span class="status-dot"></span><span id="statusText">3D sahne hazırlanıyor</span></div>
+        <div><div class="eyebrow">BİR BERAY PICTURES FİLMİ</div><h1>Son Işık <span>Bölüm I: Sinyal</span></h1></div>
+        <div class="render-status"><i></i><span id="statusText">Sahne hazırlanıyor</span></div>
       </div>
 
       <div class="stage" id="stage">
-        <div id="sceneHost" class="scene-host" aria-label="Son Işık 3D film sahnesi"></div>
+        <div id="sceneHost" class="scene-host" aria-label="Son Işık üç boyutlu film görüntüsü"></div>
         <div class="letterbox letterbox-top"></div><div class="letterbox letterbox-bottom"></div>
-        <div class="stage-meta"><span>BERAY PICTURES <b>•</b> 2149</span><span id="stageTime">00:00 / 06:00</span></div>
-        <div class="intro-title" id="introTitle"><div class="intro-kicker">BERAY 3D ORIGINAL</div><div class="intro-main">SON IŞIK</div><div class="intro-sub">BÖLÜM I — SİNYAL</div></div>
-        <div class="end-title is-hidden" id="endTitle"><div class="end-kicker">BERAY 3D ORIGINAL</div><div class="end-main">SON IŞIK</div><div class="end-sub">DEVAM EDECEK</div></div>
-        <div class="subtitle-wrap" aria-live="polite"><div class="subtitle-kicker" id="subtitleKicker">YIL 2149</div><div class="subtitle-text" id="subtitleText">Dünya artık uyumuyor.</div></div>
-        <div class="scene-caption"><span id="sceneNumber">SAHNE 01</span><b>•</b><span id="sceneName">ŞEHRİN UYANIŞI</span></div>
-        <div class="loading-layer" id="loadingLayer"><div class="loader"></div><strong>3D FİLM SAHNESİ YÜKLENİYOR</strong><span>Altı sahne ve sinematik kamera hazırlanıyor...</span></div>
+        <div class="stage-meta"><span>2149 · NOVA ŞEHRİ</span><span id="stageTime">00:00 / 06:00</span></div>
+        <div class="intro-title" id="introTitle"><small>BİR BERAY PICTURES FİLMİ</small><strong>SON IŞIK</strong><span>BÖLÜM I · SİNYAL</span></div>
+        <div class="end-title is-hidden" id="endTitle"><small>SON IŞIK</small><strong>DEVAM EDECEK</strong></div>
+        <div class="subtitle-wrap" aria-live="polite"><small id="subtitleKicker">YIL 2149</small><p id="subtitleText">Dünya artık uyumuyor.</p></div>
+        <div class="scene-caption"><span id="sceneNumber">SAHNE 01</span><b>·</b><span id="sceneName">ŞEHRİN UYANIŞI</span></div>
+        <div class="loading-layer" id="loadingLayer"><div class="loader"></div><strong>SAHNE YÜKLENİYOR</strong><span>Şehir ve karakterler hazırlanıyor…</span></div>
         <div class="error-layer hidden" id="errorLayer"><strong>3D sahne başlatılamadı</strong><span id="errorText">WebGL desteğini ve internet bağlantısını kontrol et.</span></div>
       </div>
 
       <section class="timeline-panel">
         <div class="transport">
-          <div class="transport-left"><button class="play-button" id="playBtn" type="button" aria-label="Oynat">▶</button><button class="icon-button" id="restartBtn" type="button" aria-label="Başa dön">↺</button><span class="time-readout" id="timeReadout">00:00 <i>/</i> 06:00</span></div>
-          <div class="transport-right"><span class="render-label"><i></i> 30 FPS HEDEFİ</span><button class="record-button" id="recordBtn" type="button"><span class="record-dot"></span> 6 DK VİDEO AL</button></div>
+          <div class="transport-left"><button class="play-button" id="playBtn" type="button" aria-label="Oynat">▶</button><button class="icon-button" id="restartBtn" type="button" aria-label="Başa dön">↺</button><strong class="time-readout" id="timeReadout">00:00 <i>/</i> 06:00</strong></div>
+          <div class="transport-right"><span class="duration-label">TOPLAM 06:00</span><button class="record-button" id="recordBtn" type="button">● VİDEO KAYDET</button></div>
         </div>
-        <div class="scrub-area">
-          <div class="ruler"><span>00:00</span><span>01:00</span><span>02:00</span><span>03:00</span><span>04:00</span><span>05:00</span><span>06:00</span></div>
-          <input id="timeline" class="timeline" type="range" min="0" max="360" step="0.1" value="0" aria-label="Altı dakikalık film zaman çizelgesi">
-          <div class="timeline-track"><span class="track-dot"></span><span class="track-label" id="timelineLabel">SAHNE 01 — ŞEHRİN UYANIŞI</span><span class="track-duration">06:00</span></div>
-        </div>
-        <div class="chapter-strip" aria-label="Sahneler">
-          <button class="chapter active" type="button" data-start="0"><b>01</b><span>Şehrin Uyanışı</span></button>
+        <div class="ruler"><span>00:00</span><span>01:00</span><span>02:00</span><span>03:00</span><span>04:00</span><span>05:00</span><span>06:00</span></div>
+        <input id="timeline" class="timeline" type="range" min="0" max="360" step="0.1" value="0" aria-label="Film zaman çizelgesi">
+        <div class="chapter-strip">
+          <button class="chapter active" type="button" data-start="0"><b>01</b><span>Şehir</span></button>
           <button class="chapter" type="button" data-start="60"><b>02</b><span>Karartma</span></button>
-          <button class="chapter" type="button" data-start="120"><b>03</b><span>Gökyüzündeki Sinyal</span></button>
+          <button class="chapter" type="button" data-start="120"><b>03</b><span>Sinyal</span></button>
           <button class="chapter" type="button" data-start="180"><b>04</b><span>Kule</span></button>
           <button class="chapter" type="button" data-start="240"><b>05</b><span>Misafir</span></button>
-          <button class="chapter" type="button" data-start="300"><b>06</b><span>Bir Çağrı</span></button>
+          <button class="chapter" type="button" data-start="300"><b>06</b><span>Çağrı</span></button>
         </div>
       </section>
 
       <section class="audio-panel">
-        <div class="audio-heading">
-          <div><div class="eyebrow">SES KURGUSU <span></span></div><strong>Seslendirme kanalın</strong><small>Ses dosyan bilgisayarında kalır; GitHub'a yüklenmez.</small></div>
-          <span class="audio-status" id="audioStatus">SES DOSYASI EKLENMEDİ</span>
-        </div>
+        <div class="audio-heading"><div><strong>Seslendirme</strong><small>Kendi ses dosyanı ekle; dosya bilgisayarında kalır.</small></div><span id="audioStatus">Ses dosyası yok</span></div>
         <div class="audio-controls">
-          <label class="upload-button" for="voiceFile">＋ Ses dosyası seç</label>
-          <input id="voiceFile" class="file-input" type="file" accept="audio/*">
-          <span class="voice-name" id="voiceName">WAV, MP3, OGG veya tarayıcının desteklediği ses</span>
+          <label class="upload-button" for="voiceFile">＋ Ses dosyası seç</label><input id="voiceFile" class="file-input" type="file" accept="audio/*">
+          <span class="voice-name" id="voiceName">Henüz dosya seçilmedi</span>
           <label class="volume-control" for="voiceVolume">Ses <input id="voiceVolume" type="range" min="0" max="1" step="0.01" value="1"></label>
           <button class="remove-audio" id="removeAudio" type="button" disabled>Temizle</button>
         </div>
-        <div class="audio-hint">Ses dosyası filmle aynı zaman çizelgesinde oynar. Video kaydında da ses varsa birlikte kaydedilir.</div>
       </section>
-
-      <div class="under-stage"><div class="tip"><span class="tip-icon">✦</span><span><strong>Yönetmen notu</strong> Ece ve Aras’ın hikâyesini izle; sahneler arasında geçiş yap.</span></div><div class="keyboard-hint"><kbd>SPACE</kbd> Oynat / Duraklat <kbd>R</kbd> Baştan başlat</div></div>
+      <div class="footer-note">Boşluk tuşu: oynat / duraklat <span>·</span> R: başa sar</div>
     </section>
 
     <aside class="side-panel">
-      <div class="panel-heading"><div><span class="eyebrow">PROJE BİLGİSİ</span><h2>Film dosyası</h2></div><span class="panel-badge">06:00</span></div>
-      <div class="poster"><div class="poster-sky"><div class="poster-moon"></div><div class="poster-city"></div><div class="poster-beam"></div></div><div class="poster-copy"><span>BERAY 3D ORIGINAL</span><strong>SON<br>IŞIK</strong><small>BÖLÜM I — SİNYAL</small></div></div>
-      <div class="info-block">
-        <div class="info-row"><span>Tür</span><strong>Bilim kurgu / Gizem</strong></div><div class="info-row"><span>Süre</span><strong>06:00 · 360 saniye</strong></div><div class="info-row"><span>Kurgu</span><strong>6 sahne</strong></div><div class="info-row"><span>Ses</span><strong id="audioInfo">Senin seslendirmen</strong></div><div class="info-row"><span>Çıktı</span><strong>WebM video</strong></div>
-      </div>
-
-      <div class="cast-block">
-        <div class="scene-list-heading"><span>ANA KARAKTERLER</span><span>2 KİŞİ</span></div>
-        <div class="cast-person"><span class="cast-avatar ece-avatar">E</span><span><strong>ECE DEMİR</strong><small>Şehir enerji mühendisi</small></span><em>ANA KARAKTER</em></div>
-        <div class="cast-person"><span class="cast-avatar aras-avatar">A</span><span><strong>ARAS KAYA</strong><small>Eski sinyal arşivcisi</small></span><em>ANA KARAKTER</em></div>
-        <div class="cast-description">Ece ve Aras, karartmanın arkasındaki sinyali birlikte araştırıyor. Şehirde yaşayan diğer insanlar da sahnelerde hareket ediyor.</div>
-      </div>
-      <div class="scene-list">
-        <div class="scene-list-heading"><span>SAHNE AKIŞI</span><span>06 SAHNE</span></div>
-        <button class="scene-item active" type="button" data-start="0"><b>01</b><span><strong>Şehrin Uyanışı</strong><small>00:00 — 01:00</small></span><i>●</i></button>
-        <button class="scene-item" type="button" data-start="60"><b>02</b><span><strong>Karartma</strong><small>01:00 — 02:00</small></span><i>○</i></button>
-        <button class="scene-item" type="button" data-start="120"><b>03</b><span><strong>Gökyüzündeki Sinyal</strong><small>02:00 — 03:00</small></span><i>○</i></button>
-        <button class="scene-item" type="button" data-start="180"><b>04</b><span><strong>Kule</strong><small>03:00 — 04:00</small></span><i>○</i></button>
-        <button class="scene-item" type="button" data-start="240"><b>05</b><span><strong>Misafir</strong><small>04:00 — 05:00</small></span><i>○</i></button>
-        <button class="scene-item" type="button" data-start="300"><b>06</b><span><strong>Bir Çağrı</strong><small>05:00 — 06:00</small></span><i>○</i></button>
-      </div>
-      <div class="panel-note"><span>✧</span><div><strong>Seslendirme sende.</strong><p>Ece, Aras ve şehir anonslarının sesini ekleyip filmle senkronize et.</p></div></div>
-      <a class="script-link" href="./film/story.md" target="_blank" rel="noopener">Altı dakikalık senaryo taslağı <span>↗</span></a>
+      <section class="story-card">
+        <div class="card-eyebrow">ŞU ANDA NE OLUYOR?</div>
+        <h2 id="sceneStoryTitle">Şehrin Uyanışı</h2>
+        <p id="sceneDescription">Ece ve Aras, Nova şehrinin meydanında yürürken merkezdeki eski kuleyi fark ediyor.</p>
+        <div class="story-progress"><span id="storyProgress"></span></div>
+        <div class="story-time" id="storyTime">00:00–01:00</div>
+      </section>
+      <section class="cast-card">
+        <div class="card-eyebrow">KARAKTERLER</div>
+        <div class="cast-person"><div class="cast-avatar ece-avatar">E</div><div><strong>Ece Demir</strong><small>Enerji mühendisi · 26</small></div></div>
+        <div class="cast-person"><div class="cast-avatar aras-avatar">A</div><div><strong>Aras Kaya</strong><small>Sinyal arşivcisi · 29</small></div></div>
+        <p class="cast-note">Bu iki karakter, şehrin başına gelenleri birlikte araştırıyor.</p>
+      </section>
+      <section class="scene-list">
+        <div class="card-eyebrow">6 SAHNELİK HİKÂYE</div>
+        <button class="scene-item active" type="button" data-start="0"><b>01</b><span><strong>Şehrin Uyanışı</strong><small>00:00 — 01:00</small></span></button>
+        <button class="scene-item" type="button" data-start="60"><b>02</b><span><strong>Karartma</strong><small>01:00 — 02:00</small></span></button>
+        <button class="scene-item" type="button" data-start="120"><b>03</b><span><strong>Gökyüzündeki Sinyal</strong><small>02:00 — 03:00</small></span></button>
+        <button class="scene-item" type="button" data-start="180"><b>04</b><span><strong>Kule</strong><small>03:00 — 04:00</small></span></button>
+        <button class="scene-item" type="button" data-start="240"><b>05</b><span><strong>Misafir</strong><small>04:00 — 05:00</small></span></button>
+        <button class="scene-item" type="button" data-start="300"><b>06</b><span><strong>Bir Çağrı</strong><small>05:00 — 06:00</small></span></button>
+      </section>
+      <a class="script-link" href="./film/story.md" target="_blank" rel="noopener">Tam senaryoyu oku <span>↗</span></a>
     </aside>
   </main>
-  <footer class="footer"><span>BERAY 3D <i>/</i> SON IŞIK</span><span>360 SANİYE · 6 SAHNE · GERÇEK ZAMANLI 3D</span><span>© 2026 BERAY PROJECT</span></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./film.js"></script>
